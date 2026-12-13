@@ -1,0 +1,151 @@
+
+#layout_wrapper[data-zmeet-call] {
+    --call-bg: #0a101a;
+    --call-panel: #141d2c;
+    --call-line: #2b3c53;
+    --call-text: #f0f5fc;
+    --call-muted: #acbed4;
+    --call-cyan: #68ddf6;
+    background: var(--call-bg);
+}
+#layout_wrapper[data-zmeet-call] > #sideToolbarContainer {
+    order: 2;
+    border-left: 1px solid var(--call-line);
+    background: var(--call-panel);
+    color: var(--call-text);
+}
+#layout_wrapper[data-zmeet-call] > #sideToolbarContainer .dragHandleContainer {
+    right: auto;
+    left: 0;
+}
+#videoconference_page[data-zmeet-call-stage] {
+    min-width: 0;
+    background: var(--call-bg);
+}
+#videoconference_page[data-zmeet-call-stage] .details-container .subject-info-container {
+    color: var(--call-text);
+}
+#videoconference_page[data-zmeet-call-stage] > #new-toolbox .toolbox-content-items {
+    border: 1px solid var(--call-line);
+    border-radius: 20px;
+    background: #141d2cf2;
+}
+#sideToolbarContainer[data-zmeet-collaboration] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+#sideToolbarContainer[data-zmeet-collaboration] .chat-header {
+    flex-shrink: 0;
+}
+#sideToolbarContainer[data-zmeet-collaboration] #chat-tab-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+#sideToolbarContainer[data-zmeet-collaboration][data-zmeet-minutes-open] #chat-tab-panel {
+    display: none;
+}
+#sideToolbarContainer[data-zmeet-collaboration] .chat-input-container {
+    border-top: 1px solid var(--call-line);
+    background: var(--call-panel);
+}
+.zmeet-call-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 6px 10px;
+    border-block: 1px solid var(--call-line);
+}
+.zmeet-call-tabs button, .zmeet-minutes-tools button {
+    min-height: 44px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--call-muted);
+    font: 650 13px/1.3 system-ui, sans-serif;
+    cursor: pointer;
+}
+.zmeet-call-tabs button[aria-pressed=true], .zmeet-minutes-tools button {
+    border-color: var(--call-line);
+    background: #213850;
+    color: var(--call-cyan);
+}
+.zmeet-call-tabs button:focus-visible, .zmeet-minutes :is(button, input):focus-visible {
+    outline: 2px solid var(--call-cyan);
+    outline-offset: 2px;
+}
+.zmeet-minutes[hidden], .zmeet-minutes-badge[hidden] {
+    display: none !important;
+}
+.zmeet-minutes {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: 14px;
+    color: var(--call-text);
+    font: 400 14px/1.45 system-ui, sans-serif;
+}
+.zmeet-minutes-status {
+    margin: 0;
+    color: var(--call-muted);
+}
+.zmeet-minutes-tools { display: grid; gap: 7px; min-width: 0; }
+.zmeet-minutes-tools input {
+    min-height: 44px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--call-line);
+    border-radius: 7px;
+    background: var(--call-bg);
+    color: var(--call-text);
+    font: inherit;
+}
+.zmeet-minutes-tools :disabled { opacity: .58; cursor: default; }
+.zmeet-minutes-log {
+    min-height: 0;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+.zmeet-minutes-log li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--call-line);
+}
+.zmeet-minutes-log p { margin: 3px 0 0; }
+.zmeet-minutes-log time { color: var(--call-cyan); font-variant-numeric: tabular-nums; }
+.zmeet-minutes-log .zmeet-minutes-interim { color: var(--call-muted); }
+.zmeet-minutes-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    padding: 5px 10px;
+    border: 1px solid #f78e99;
+    border-radius: 18px;
+    background: #501f2b;
+    color: #fff;
+    font: 650 13px/1.4 system-ui, sans-serif;
+    pointer-events: none;
+}
+@media (min-width: 1000px) {
+    #layout_wrapper[data-zmeet-call] > #sideToolbarContainer[data-zmeet-collaboration] {
+        flex-basis: clamp(315px, 27vw, 405px);
+    }
+}
+@media (max-width: 700px) {
+    #layout_wrapper[data-zmeet-call] > #sideToolbarContainer {
+        max-width: 100vw;
+    }
+}

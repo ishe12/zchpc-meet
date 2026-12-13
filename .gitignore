@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+*.p12
+*.pfx
+transcripts/
+services/meeting-history/data/
+site/landing/assets/zmeet-v2/gsap.min.js
+site/landing/assets/zmeet-v2/ScrollTrigger.min.js

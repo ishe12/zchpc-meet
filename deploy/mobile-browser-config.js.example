@@ -1,0 +1,3 @@
+// Merge with the existing config object for the domain.
+config.disableDeepLinking = true;
+config.deeplinking = Object.assign({}, config.deeplinking, { disabled: true });

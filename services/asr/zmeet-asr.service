@@ -1,0 +1,25 @@
+[Unit]
+Description=ZMeet local speech recognizer
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/opt/zmeet-asr/asr-venv/bin/python /opt/zmeet-asr/asr_server.py /opt/zmeet-asr/vosk-model-small-en-us-0.15 2700
+WorkingDirectory=/opt/zmeet-asr
+Environment=ZMEET_ASR_MAX_STREAMS=12
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=2G
+CPUQuota=300%
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

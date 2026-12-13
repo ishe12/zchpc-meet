@@ -1,0 +1,13 @@
+# Review and merge inside the existing Jitsi HTTPS server block.
+# Preserve Jitsi’s WebSocket, BOSH, and meeting room routes.
+location = / {
+    return 302 /landing/;
+}
+
+location ^~ /landing/ {
+    alias /usr/share/jitsi-landing/;
+    try_files $uri $uri/ /landing/index.html;
+}
+
+# Add a separately reviewed and authenticated proxy if the legacy room-history
+# service is required by your deployment.

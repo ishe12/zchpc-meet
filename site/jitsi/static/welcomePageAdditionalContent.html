@@ -1,0 +1,329 @@
+<template id="welcome-page-additional-content-template">
+  <div class="welcome-page">
+    <!-- Animated background shapes -->
+    <div class="bg-shape-1"></div>
+    <div class="bg-shape-2"></div>
+
+    <!-- Header -->
+    <header class="welcome-header">
+      <nav class="welcome-nav">
+        <div class="welcome-nav-content">
+          <div class="welcome-logo">
+            <div class="welcome-logo-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 7l-7 5 7 5V7z"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </div>
+            <span class="welcome-logo-text">ZCHPC</span>
+          </div>
+          <div class="welcome-nav-links">
+            <a href="#about" class="welcome-nav-link">About</a>
+            <a href="#features" class="welcome-nav-link">Features</a>
+            <a href="#signin" class="welcome-signin-btn">Sign In</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="welcome-hero">
+      <div>
+        <h1 class="welcome-title">Secure Video Conferencing</h1>
+        <p class="welcome-subtitle">Connect with anyone, anywhere. High-quality video calls powered by advanced technology.</p>
+
+        <!-- Meeting Join/Start Card -->
+        <div class="meeting-card">
+          <div class="meeting-card-content">
+            <div class="meeting-options">
+              <div class="meeting-option" onclick="startNewMeeting()">
+                <svg class="meeting-option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 7l-7 5 7 5V7z"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+                <h3 class="meeting-option-title">Start New Meeting</h3>
+                <p class="meeting-option-desc">Create an instant meeting</p>
+              </div>
+              <div class="meeting-option" onclick="focusOnJoinInput()">
+                <svg class="meeting-option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <h3 class="meeting-option-title">Join Meeting</h3>
+                <p class="meeting-option-desc">Enter a meeting code</p>
+              </div>
+            </div>
+
+            <div class="meeting-input-group">
+              <input
+                type="text"
+                id="meetingInput"
+                placeholder="Enter meeting code or link"
+                class="meeting-input"
+                onkeypress="handleEnterKey(event)"
+              />
+            </div>
+
+            <button class="meeting-join-btn" onclick="joinMeeting()">
+              Join Meeting
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Meetings Section -->
+      <div class="recent-meetings">
+        <h2 class="recent-meetings-title">Recent Meetings</h2>
+        <div class="recent-meetings-grid">
+          <div class="recent-meeting-card" onclick="rejoinMeeting('team-standup')">
+            <div class="recent-meeting-header">
+              <div class="recent-meeting-info">
+                <h3>Team Standup</h3>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>March 24, 2026</span>
+                </div>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>10:00 AM • 45 min</span>
+                </div>
+              </div>
+              <div class="recent-meeting-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 7l-7 5 7 5V7z"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="recent-meeting-footer">
+              <div class="recent-meeting-participants">
+                <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>8 participants</span>
+              </div>
+              <button class="recent-meeting-rejoin-btn">Rejoin</button>
+            </div>
+          </div>
+
+          <div class="recent-meeting-card" onclick="rejoinMeeting('project-review')">
+            <div class="recent-meeting-header">
+              <div class="recent-meeting-info">
+                <h3>Project Review</h3>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>March 23, 2026</span>
+                </div>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>2:30 PM • 1h 20min</span>
+                </div>
+              </div>
+              <div class="recent-meeting-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 7l-7 5 7 5V7z"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="recent-meeting-footer">
+              <div class="recent-meeting-participants">
+                <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>12 participants</span>
+              </div>
+              <button class="recent-meeting-rejoin-btn">Rejoin</button>
+            </div>
+          </div>
+
+          <div class="recent-meeting-card" onclick="rejoinMeeting('client-presentation')">
+            <div class="recent-meeting-header">
+              <div class="recent-meeting-info">
+                <h3>Client Presentation</h3>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>March 22, 2026</span>
+                </div>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>11:00 AM • 55 min</span>
+                </div>
+              </div>
+              <div class="recent-meeting-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 7l-7 5 7 5V7z"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="recent-meeting-footer">
+              <div class="recent-meeting-participants">
+                <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>6 participants</span>
+              </div>
+              <button class="recent-meeting-rejoin-btn">Rejoin</button>
+            </div>
+          </div>
+
+          <div class="recent-meeting-card" onclick="rejoinMeeting('design-workshop')">
+            <div class="recent-meeting-header">
+              <div class="recent-meeting-info">
+                <h3>Design Workshop</h3>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>March 21, 2026</span>
+                </div>
+                <div class="recent-meeting-meta">
+                  <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>3:00 PM • 2h 10min</span>
+                </div>
+              </div>
+              <div class="recent-meeting-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 7l-7 5 7 5V7z"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="recent-meeting-footer">
+              <div class="recent-meeting-participants">
+                <svg class="recent-meeting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>15 participants</span>
+              </div>
+              <button class="recent-meeting-rejoin-btn">Rejoin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="welcome-footer">
+      <div class="welcome-footer-content">
+        <div class="welcome-footer-brand">
+          <div class="welcome-footer-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 7l-7 5 7 5V7z"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+          </div>
+          <span class="welcome-footer-text">© 2026 ZCHPC. All rights reserved.</span>
+        </div>
+        <div class="welcome-footer-links">
+          <a href="#privacy" class="welcome-footer-link">Privacy</a>
+          <a href="#terms" class="welcome-footer-link">Terms</a>
+          <a href="#contact" class="welcome-footer-link">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Meeting functionality
+    function startNewMeeting() {
+      // Generate a random room name
+      const roomName = 'meeting-' + Math.random().toString(36).substr(2, 9);
+      window.location.href = '/' + roomName;
+    }
+
+    function joinMeeting() {
+      const input = document.getElementById('meetingInput');
+      const meetingCode = input.value.trim();
+
+      if (!meetingCode) {
+        alert('Please enter a meeting code or link');
+        return;
+      }
+
+      // Extract room name from various formats
+      let roomName = meetingCode;
+
+      // If it's a full URL, extract the room name
+      if (meetingCode.includes('meet.zchpc.ac.zw')) {
+        const match = meetingCode.match(/meet\.zchpc\.ac\.zw\/(.+?)(?:\/|$)/);
+        if (match) {
+          roomName = match[1];
+        }
+      }
+
+      // Remove any trailing slashes and query parameters
+      roomName = roomName.split('?')[0].replace(/\/$/, '');
+
+      if (roomName) {
+        window.location.href = '/' + roomName;
+      } else {
+        alert('Invalid meeting code or link');
+      }
+    }
+
+    function rejoinMeeting(roomName) {
+      window.location.href = '/' + roomName;
+    }
+
+    function focusOnJoinInput() {
+      document.getElementById('meetingInput').focus();
+    }
+
+    function handleEnterKey(event) {
+      if (event.key === 'Enter') {
+        joinMeeting();
+      }
+    }
+
+    // Auto-focus on page load for better UX
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('meetingInput').focus();
+    });
+  </script>
+</template>

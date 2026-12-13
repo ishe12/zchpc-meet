@@ -1,0 +1,268 @@
+
+(() => {
+    'use strict';
+
+    function node(tag, name, value) {
+        const item = document.createElement(tag);
+        if (name) item.className = name;
+        if (value) item.textContent = value;
+        return item;
+    }
+
+    function button(label) {
+        const item = node('button', '', label);
+        item.type = 'button';
+        return item;
+    }
+
+    function elapsedLabel(start, at) {
+        const seconds = Math.max(0, Math.floor((at - start) / 1000));
+        const minutes = Math.floor(seconds / 60);
+        return String(minutes).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+    }
+
+    function formatTimestamp(value) {
+        if (typeof value === 'number' && Number.isFinite(value)) return value < 1e11 ? value * 1000 : value;
+        return typeof value === 'string' ? Date.parse(value) : NaN;
+    }
+
+    let active;
+    let subscribedStore;
+    let scheduled = false;
+
+    function mountPanel(side, session) {
+        const header = side.querySelector('.chat-header');
+        const chat = side.querySelector('#chat-tab-panel');
+        // Do not style a lobby, a polls-only drawer, or a route that has changed upstream.
+        if (!header || !chat || header.parentElement !== side || chat.parentElement !== side) return;
+
+        const controls = node('div', 'zmeet-call-tabs');
+        controls.setAttribute('role', 'group');
+        controls.setAttribute('aria-label', 'Meeting collaboration');
+        const chatButton = button('Chat Room');
+        const minutesButton = button('Meeting Minutes');
+        chatButton.setAttribute('aria-controls', chat.id);
+
+        const minutes = node('section', 'zmeet-minutes');
+        minutes.id = 'zmeet-meeting-minutes';
+        minutes.hidden = true;
+        minutesButton.setAttribute('aria-controls', minutes.id);
+        minutes.setAttribute('aria-label', 'Meeting Minutes');
+
+        const tools = node('div', 'zmeet-minutes-tools');
+        const label = node('label', '', 'Find words in this transcript');
+        label.htmlFor = 'zmeet-minutes-query';
+        const query = node('input');
+        query.id = label.htmlFor;
+        query.type = 'search';
+        query.maxLength = 200;
+        const save = button('Download transcript');
+        save.disabled = true;
+        const message = node('p', 'zmeet-minutes-status');
+        message.setAttribute('role', 'status');
+        const log = node('ol', 'zmeet-minutes-log');
+        log.setAttribute('aria-label', 'Timestamped remarks');
+
+        tools.append(label, query, save);
+        minutes.append(message, tools, log);
+        controls.append(chatButton, minutesButton);
+        header.after(controls);
+        side.append(minutes);
+        side.setAttribute('data-zmeet-collaboration', '');
+
+        function selectMinutes(show) {
+            session.showMinutes = show;
+            side.toggleAttribute('data-zmeet-minutes-open', show);
+            minutes.hidden = !show;
+            chatButton.setAttribute('aria-pressed', String(!show));
+            minutesButton.setAttribute('aria-pressed', String(show));
+            render(session);
+        }
+
+        chatButton.addEventListener('click', () => selectMinutes(false));
+        minutesButton.addEventListener('click', () => selectMinutes(true));
+        query.addEventListener('input', () => render(session, true));
+        save.addEventListener('click', () => {
+            const rows = [...session.remarks.values()].filter(row => !row.interim)
+                .sort((a, b) => a.timestamp - b.timestamp);
+            if (!rows.length) return;
+            const transcript = rows.map(row =>
+                '[' + elapsedLabel(session.started, row.timestamp) + '] ' + row.speaker + ': ' + row.text
+            ).join('\n') + '\n';
+            const href = URL.createObjectURL(new Blob([transcript], { type: 'text/plain;charset=utf-8' }));
+            const link = node('a');
+            link.href = href;
+            link.download = 'zmeet-meeting-minutes.txt';
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(href), 1000);
+        });
+
+        session.panel = { side, chat, log, save, query, message, version: -1 };
+        selectMinutes(session.showMinutes);
+    }
+
+    function render(session, force = false) {
+        if (!session.panel || !session.showMinutes) return;
+        const { panel } = session;
+        const status = session.isActive ? (session.remarks.size ? 'Minutes active.' : 'Minutes active. Waiting for speech.')
+            : session.available ? (session.remarks.size ? 'Minutes stopped.' : 'Minutes are off.')
+                : 'Live transcription is unavailable on this server.';
+        if (panel.message.textContent !== status) panel.message.textContent = status;
+        panel.save.disabled = !session.finalCount;
+        panel.query.disabled = !session.remarks.size;
+        if (!force && panel.version === session.version) return;
+        panel.version = session.version;
+        const term = panel.query.value.trim().toLocaleLowerCase();
+        const elements = document.createDocumentFragment();
+        const follow = panel.log.scrollHeight - panel.log.scrollTop - panel.log.clientHeight < 72;
+        const rows = [...session.remarks.values()].sort((a, b) => a.timestamp - b.timestamp);
+        for (const row of rows) {
+            const timeLabel = elapsedLabel(session.started, row.timestamp);
+            if (term && !(row.text + ' ' + row.speaker + ' ' + timeLabel).toLocaleLowerCase().includes(term)) continue;
+            const item = node('li', row.interim ? 'zmeet-minutes-interim' : '');
+            const time = node('time', '', timeLabel);
+            time.dateTime = new Date(row.timestamp).toISOString();
+            const words = node('div');
+            words.append(node('strong', '', row.speaker),
+                row.interim ? node('small', '', ' · Draft') : document.createTextNode(''),
+                node('p', '', row.text));
+            item.append(time, words);
+            elements.append(item);
+        }
+        if (term && !elements.childNodes.length) elements.append(node('li', '', 'No matching remarks.'));
+        panel.log.replaceChildren(elements);
+        if (follow && !term) panel.log.scrollTop = panel.log.scrollHeight;
+    }
+
+    function accept(session, data) {
+        if (active !== session || data?.type !== 'transcription-result') return;
+        const id = data.message_id;
+        const text = data.transcript?.[0]?.text;
+        const timestamp = formatTimestamp(data.timestamp);
+        if (typeof id !== 'string' || !id || id.length > 160 || typeof text !== 'string'
+            || !text.trim() || text.length > 15000 || !Number.isFinite(timestamp)
+            || Math.abs(Date.now() - timestamp) > 86400000) return;
+        const before = session.remarks.get(id);
+        if (before && !before.interim) return;
+        const origin = data.participant;
+        const name = typeof origin?.name === 'string' && origin.name.trim() ? origin.name.trim().slice(0, 180)
+            : typeof origin?.id === 'string' ? session.conference.getParticipantById?.(origin.id)?.getDisplayName?.()
+                : null;
+        const interim = data.is_interim === true;
+        session.remarks.set(id, { speaker: name || 'Unknown speaker', text, timestamp, interim });
+        if (!interim) session.finalCount++;
+        session.version++;
+        schedule();
+    }
+
+    function openSession(conference, startedAt) {
+        const events = window.JitsiMeetJS.events.conference;
+        const session = {
+            conference,
+            started: formatTimestamp(startedAt) || Date.now(),
+            available: false,
+            isActive: false,
+            remarks: new Map(),
+            finalCount: 0,
+            version: 0,
+            showMinutes: false,
+            opened: false
+        };
+
+        const endpoint = (participant, payload) => {
+            if (participant?.isHidden?.()) accept(session, payload);
+        };
+        const nonParticipant = (id, payload) => {
+            if (id === 'transcriber') accept(session, payload);
+        };
+        conference.on(events.ENDPOINT_MESSAGE_RECEIVED, endpoint);
+        conference.on(events.NON_PARTICIPANT_MESSAGE_RECEIVED, nonParticipant);
+        session.detach = () => {
+            conference.off(events.ENDPOINT_MESSAGE_RECEIVED, endpoint);
+            conference.off(events.NON_PARTICIPANT_MESSAGE_RECEIVED, nonParticipant);
+        };
+
+        return session;
+    }
+
+    function sync() {
+        scheduled = false;
+        const layout = document.getElementById('layout_wrapper');
+        const stage = document.getElementById('videoconference_page');
+
+        const store = window.APP?.store;
+        if (store && subscribedStore !== store) {
+            subscribedStore = store;
+            store.subscribe(schedule);
+        }
+        const state = store?.getState();
+        const conferenceState = state?.['features/base/conference'];
+        const room = conferenceState?.conference;
+        const toolbar = stage?.querySelector(':scope > #new-toolbox');
+        if (!room || !toolbar || !layout || stage.querySelector('.premeeting-screen')
+            || !window.JitsiMeetJS?.events?.conference) {
+            if (active) {
+                active.detach();
+                active = undefined;
+            }
+            layout?.removeAttribute('data-zmeet-call');
+            stage?.removeAttribute('data-zmeet-call-stage');
+            return;
+        }
+        if (active?.conference !== room) {
+            active?.detach();
+            active = openSession(room, conferenceState.conferenceTimestamp);
+        }
+        const session = active;
+        const config = state['features/base/config'];
+        session.available = config?.transcription?.enabled === true || config?.transcribingEnabled === true;
+        session.isActive = Boolean(state['features/transcribing']?.isTranscribing);
+        layout.setAttribute('data-zmeet-call', '');
+        stage.setAttribute('data-zmeet-call-stage', '');
+
+        const info = stage.querySelector('.details-container');
+        if (info) {
+            let badge = info.querySelector('.zmeet-minutes-badge');
+            if (!badge) {
+                badge = node('span', 'zmeet-minutes-badge', 'Minutes active');
+                badge.setAttribute('role', 'status');
+                badge.hidden = true;
+                info.append(badge);
+            }
+            badge.hidden = !session.isActive;
+        }
+
+        // The native toolbar button manages chat state, available devices, and responsive behavior.
+        if (!session.opened) {
+            const open = toolbar.querySelector('.toolbox-button[aria-label="Open chat"]');
+            if (open && window.matchMedia('(min-width: 1000px)').matches && !state['features/chat']?.isOpen) {
+                session.opened = true;
+                open.click();
+            } else if (state['features/chat']?.isOpen) {
+                session.opened = true;
+            }
+        }
+        const side = layout.querySelector(':scope > #sideToolbarContainer');
+        const chat = side?.querySelector('#chat-tab-panel');
+        // Jitsi remounts the native Chat tab if the drawer is closed or another Jitsi tab is selected.
+        if (side && chat && (session.panel?.side !== side || session.panel.chat !== chat)) {
+            side.querySelector('.zmeet-call-tabs')?.remove();
+            side.querySelector('.zmeet-minutes')?.remove();
+            mountPanel(side, session);
+        }
+        render(session);
+    }
+
+    function schedule() {
+        if (!scheduled) {
+            scheduled = true;
+            requestAnimationFrame(sync);
+        }
+    }
+
+    const root = document.getElementById('react') ?? document.body;
+    new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+    schedule();
+})();

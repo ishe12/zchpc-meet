@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth js-ready lenis" style="scroll-behavior: smooth;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>ZMeet — Modern Video Conferencing by ZCHPC</title>
+  <meta name="description" content="Bring people together, share ideas, and turn conversations into meaningful outcomes with ZMeet, a modern video-conferencing platform developed by the Zimbabwe Centre for High Performance Computing (ZCHPC).">
+  <meta property="og:title" content="ZMeet — Modern Video Conferencing by ZCHPC">
+  <meta property="og:description" content="Meet better. Move forward together. A modern conferencing and collaboration platform built by ZCHPC.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/landing/favicon.png">
+
+  <link rel="stylesheet" href="/landing/assets/zmeet-v2/utilities.css">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/landing/assets/zmeet-v2/landing.css">
+  <script src="/landing/assets/zmeet-v2/ready.js"></script>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-bright/30 selection:text-on-surface overflow-x-hidden">
+  <!-- Persistent Control-Room Continuity Backdrop (grid, ambient glow, scroll-velocity pulse line) -->
+  <div id="control-room-backdrop" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div id="control-grid" class="absolute -inset-16 hero-grid-bg opacity-65" style="translate: none; rotate: none; scale: none; transform: translate(0px);"></div>
+    <div id="control-glow" class="absolute inset-0 hero-glow-primary opacity-80" style="translate: none; rotate: none; scale: none; transform: translate(0px);"></div>
+    <div id="control-pulse-line" class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-secondary/30 to-transparent opacity-40" style="opacity: 0.3251; translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) scale(1.022, 1);"></div>
+  </div>
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle top scroll indicator -->
+    <div aria-hidden="true" class="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none">
+      <div id="scroll-progress" class="h-full bg-gradient-to-r from-primary-bright to-secondary w-full" style="transform: scaleX(0);"></div>
+    </div>
+
+    <!-- 1. PREMIUM NAVIGATION BAR -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-surface-enter px-gutter-md lg:px-gutter-xl pt-gutter-md anim-nav">
+      <nav id="site-nav" aria-label="Primary navigation" class="glass-panel max-w-[1280px] mx-auto flex items-center justify-between gap-gutter-md px-gutter-lg py-3 rounded-lg border transition-all duration-surface-enter bg-surface/65 border-outline-subtle">
+        <!-- Left: ZCHPC logo + ZMeet identity -->
+        <a href="#top" class="flex items-center gap-gutter-md group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright rounded-sm">
+          <img src="/landing/favicon.png" alt="ZCHPC Official Logo" class="h-8 w-auto object-contain shrink-0">
+          <span class="h-5 w-px bg-outline shrink-0" aria-hidden="true"></span>
+          <span class="flex items-baseline gap-gutter-xs">
+            <span class="font-headline text-title-md text-on-surface tracking-tight">ZMeet</span>
+            <span class="hidden sm:inline font-body text-body-sm text-on-surface-muted">by ZCHPC</span>
+          </span>
+        </a>
+
+        <!-- Centre: Navigation links -->
+        <ul class="hidden min-[1180px]:flex items-center gap-gutter-xl">
+          <li>
+            <a href="#platform" class="relative py-1 font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright rounded-sm after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-primary-bright after:transition-all after:duration-state-change hover:after:w-full">Platform</a>
+          </li>
+          <li>
+            <a href="#features" class="relative py-1 font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright rounded-sm after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-primary-bright after:transition-all after:duration-state-change hover:after:w-full">Features</a>
+          </li>
+          <li><a href="#how-it-works" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface">How it works</a></li>
+          <li>
+            <a href="#security" class="relative py-1 font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright rounded-sm after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-primary-bright after:transition-all after:duration-state-change hover:after:w-full">Security</a>
+          </li>
+          <li>
+            <a href="#zchpc-services" class="relative py-1 font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright rounded-sm after:content-[&#39;&#39;] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-primary-bright after:transition-all after:duration-state-change hover:after:w-full">About ZCHPC</a>
+          </li>
+        </ul>
+
+        <!-- Right: Sign in & Start a meeting -->
+        <div class="hidden min-[1180px]:flex items-center gap-gutter-sm">
+          <button type="button" data-open-modal="signin" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-full text-on-surface-muted font-label text-label-lg transition duration-state-change ease-state-change hover:text-on-surface active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
+            <span data-design-text-token="label-lg">Host sign-in</span>
+          </button>
+          <button type="button" data-open-modal="start" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-cyan-glow group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-secondary to-primary-bright text-on-primary-bright font-label text-label-lg border border-secondary/60 shadow-[0_0_20px_rgba(56,189,248,0.32),inset_0_1px_0_rgba(255,255,255,0.45)] transition duration-state-change ease-state-change hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_0_28px_rgba(56,189,248,0.52)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>
+            <span data-design-text-token="label-lg">Start a meeting</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-panel" class="min-[1180px]:hidden inline-flex items-center justify-center w-11 h-11 shrink-0 rounded bg-surface-raised border border-outline text-on-surface hover:border-primary-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
+          <span class="material-symbols-outlined text-[22px]" id="mobile-menu-icon" aria-hidden="true">menu</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-menu-panel" hidden class="min-[1180px]:hidden max-w-[1280px] mx-auto mt-gutter-sm rounded-lg bg-surface-raised/95 backdrop-blur-md border border-outline p-gutter-lg shadow-2xl transition-all duration-surface-enter">
+        <ul class="flex flex-col gap-gutter-sm mb-gutter-lg">
+          <li><a href="#platform" class="mobile-nav-link block py-2 px-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface">Platform</a></li>
+          <li><a href="#features" class="mobile-nav-link block py-2 px-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface">Features</a></li>
+          <li><a href="#how-it-works" class="mobile-nav-link block py-2 px-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface">How it works</a></li>
+          <li><a href="#security" class="mobile-nav-link block py-2 px-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface">Security</a></li>
+          <li><a href="#zchpc-services" class="mobile-nav-link block py-2 px-gutter-sm rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface hover:bg-surface">About ZCHPC</a></li>
+        </ul>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+          <button type="button" data-open-modal="signin" class="w-full py-2.5 rounded-full border border-outline bg-surface text-on-surface font-label text-label-lg">Host sign-in</button>
+          <button type="button" data-open-modal="start" class="w-full py-2.5 rounded-full bg-gradient-to-b from-secondary to-primary-bright text-on-primary-bright font-label text-label-lg inline-flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(56,189,248,0.32)]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>
+            <span>Start a meeting</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. CINEMATIC HERO SECTION -->
+      <section id="platform" data-stack-section class="relative z-10 pt-28 pb-section-md lg:pt-36 lg:pb-section-lg overflow-hidden bg-canvas" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px);">
+        <!-- Layered atmospheric backdrop & Luminous Rim-Lit Horizon Arc -->
+        <div aria-hidden="true" class="absolute inset-0 hero-grid-bg pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute inset-0 hero-volumetric-beam pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute inset-0 hero-glow-primary anim-ambient pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute inset-0 hero-glow-secondary pointer-events-none"></div>
+        <div data-horizon-arc aria-hidden="true" class="horizon-arc absolute left-1/2 lg:left-[67%] -translate-x-1/2 -bottom-[250px] sm:-bottom-[270px] w-[520px] sm:w-[640px] h-[520px] sm:h-[640px] pointer-events-none" style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate3d(0px, -18.3439px, 0px);"></div>
+
+        <div id="hero-parallax-wrap" class="relative z-10 max-w-[1280px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-12 transition-transform duration-150 ease-out" style="transform: translate3d(0px, 0px, 0px) scale(1);">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-10 items-center">
+
+            <!-- Left Column: Editorial Headline & Inline Room Bar (~42%) -->
+            <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+              <h1 class="font-headline text-display-lg-mobile md:text-headline-lg xl:text-display-lg text-on-surface text-balance">
+                <span class="block anim-line-1">Meet better.</span>
+                <span class="block anim-line-2 hero-gradient-text">from anywhere.</span>
+              </h1>
+
+              <p class="anim-copy font-body text-body-lg text-on-surface-muted max-w-[460px] text-pretty">
+                Start or join a video meeting in your browser, powered by ZCHPC.
+              </p>
+
+              <!-- Inline Room Name & Start Meeting Bar -->
+              <form id="hero-room-form" novalidate class="glass-panel w-full max-w-[540px] flex flex-col gap-2.5 p-3.5 sm:pl-5 rounded-xl border border-primary-bright/45 bg-surface-raised/90 shadow-[0_0_32px_rgba(56,189,248,0.16),inset_0_1px_0_rgba(56,189,248,0.28)] hover:border-primary-bright/70 focus-within:border-primary-bright focus-within:shadow-[0_0_36px_rgba(56,189,248,0.28)] transition-all duration-state-change">
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                  <div class="flex-1 min-w-0 px-2 sm:px-0 py-1.5">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <label for="hero-room-input" class="block font-label text-label-lg text-on-surface leading-tight whitespace-nowrap">Room code or meeting link</label>
+
+                    </div>
+                    <input id="hero-room-input" name="room" type="text" maxlength="256" required autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="join-feedback" placeholder="Code or link" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-on-surface-muted/90 focus:ring-0 focus:outline-none">
+                  </div>
+                  <button id="join-meeting-btn" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="symbiote-cta group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 xl:mr-3 rounded-full text-on-surface font-label text-label-lg shrink-0 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised">
+                    <span class="relative z-10 inline-flex items-center justify-center gap-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+                      <span data-design-text-token="label-lg" class="text-white tracking-wide">Join meeting</span>
+                      <span class="material-symbols-outlined text-[19px] text-primary-bright transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                    </span>
+                    <!-- Organic liquid-metal symbiote tendrils & droplets extending toward the right (CSS fallback) -->
+                    <svg id="symbiote-static-svg" aria-hidden="true" viewBox="0 0 46 56" class="pointer-events-none absolute -right-7 top-1/2 -translate-y-1/2 w-10 h-14 overflow-visible">
+                      <defs>
+                        <linearGradient id="symbiote-tendril-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#05070c"></stop>
+                          <stop offset="65%" stop-color="#020306"></stop>
+                          <stop offset="100%" stop-color="#0d2a40"></stop>
+                        </linearGradient>
+                      </defs>
+                      <!-- Upper sweeping liquid tendril -->
+                      <path d="M2,17 C11,16 17,12 24,14 C27,15 26,18 22,18 C15,18 9,20 2,22 Z" fill="url(#symbiote-tendril-fill)" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1"></path>
+                      <!-- Central organic symbiote tongue -->
+                      <path d="M0,24 C10,24 18,22 28,25 C31,26 30,30 26,30 C17,30 10,32 0,33 Z" fill="url(#symbiote-tendril-fill)" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.1"></path>
+                      <!-- Lower curving tendril -->
+                      <path d="M2,35 C9,36 14,41 21,40 C24,39 23,36 19,36 C13,36 8,33 2,32 Z" fill="url(#symbiote-tendril-fill)" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="0.9"></path>
+                      <!-- Detached floating liquid droplets with specular white/cyan glints -->
+                      <g class="symbiote-droplet">
+                        <ellipse cx="36" cy="26" rx="3.4" ry="2.2" fill="#030508" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.88"></ellipse>
+                        <circle cx="35" cy="25.2" r="0.8" fill="#ffffff" fill-opacity="0.9"></circle>
+                        <circle cx="32" cy="14.5" r="2.1" fill="#030508" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.8"></circle>
+                        <circle cx="31.4" cy="13.8" r="0.6" fill="#e0f2fe" fill-opacity="0.9"></circle>
+                        <circle cx="28" cy="40.5" r="1.7" fill="#030508" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.75"></circle>
+                        <circle cx="42.5" cy="27.5" r="1.2" fill="#38BDF8" fill-opacity="0.85"></circle>
+                      </g>
+                    </svg>
+                  </button>
+                </div>
+                <p id="join-feedback" class="text-body-sm text-error px-2" role="alert" hidden></p>
+              </form>
+              <button id="hero-start-meeting" type="button" data-open-modal="start" class="min-[1180px]:hidden inline-flex min-h-11 w-full max-w-[540px] items-center justify-center gap-2 rounded-full border border-primary-bright/60 bg-surface-raised px-5 py-2.5 font-label text-on-surface hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-primary-bright"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>Start a meeting</button>
+
+              <p class="anim-actions font-body text-body-sm text-on-surface-muted flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary-bright" aria-hidden="true">verified</span>
+                  <span>Built by ZCHPC</span>
+                </span>
+                <span aria-hidden="true">•</span>
+                <a href="#features" class="text-primary-bright hover:text-secondary transition-colors font-label">Explore ZMeet</a>
+              </p>
+            </div>
+
+            <!-- Right Column: Huge Live Circling 3D Globe Connecting All Countries (~58%) -->
+            <div class="lg:col-span-7 anim-preview">
+              <div id="hero-tilt-container" class="relative w-full min-w-0 flex flex-col items-center justify-center transition-transform duration-200 ease-out" style="transform: perspective(1200px) rotateY(0deg) rotateX(0deg);">
+                <!-- Subtle radial aura behind globe -->
+                <div id="globe-aura" aria-hidden="true" class="absolute inset-0 m-auto w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] lg:w-[520px] lg:h-[520px] rounded-full bg-primary-bright/10 blur-3xl pointer-events-none transition-opacity duration-500" style="opacity: 1;"></div>
+
+                <!-- Huge 560x520 Live Circling 3D Particle Globe + Floating Telemetry Pins -->
+                <div id="globe-stage" class="relative z-10 w-full max-w-[560px] aspect-[14/13]" style="translate: none; rotate: none; scale: none; transform: translate(0px, -28px) scale(0.96);">
+                  <canvas id="zmeet-globe-hero" width="560" height="520" aria-hidden="true" class="w-full h-full"></canvas>
+
+                  <!-- Floating Glassmorphic Node Badges (anchored to 3D globe rotation) -->
+                  <div data-node-pin="harare" class="glass-panel absolute pointer-events-none px-2.5 py-1 rounded-full border border-success/45 inline-flex items-center gap-1.5 whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-opacity duration-150" style="left: 37.98%; top: 68.19%; transform: translate(-50%, -120%); opacity: 1;">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success live-dot-pulse shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-mono-sm text-on-surface">Harare, Zimbabwe</span>
+                  </div>
+                  <div data-node-pin="cairo" class="glass-panel absolute pointer-events-none px-2.5 py-1 rounded-full border border-primary-bright/45 inline-flex items-center gap-1.5 whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-opacity duration-150" style="left: 39.16%; top: 38.46%; transform: translate(-50%, -120%); opacity: 1;">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary-bright shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-mono-sm text-on-surface">Cairo, Egypt</span>
+                  </div>
+                  <div data-node-pin="frankfurt" class="glass-panel absolute pointer-events-none px-2.5 py-1 rounded-full border border-primary-bright/45 inline-flex items-center gap-1.5 whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-opacity duration-150" style="left: 34.73%; top: 26.03%; transform: translate(-50%, -120%); opacity: 1;">
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-mono-sm text-on-surface">Frankfurt, Germany</span>
+                  </div>
+                </div>
+
+                <!-- Live Cycling Global Connection Pill -->
+                <div class="glass-panel relative z-20 -mt-6 inline-flex flex-wrap items-center justify-center gap-gutter-md px-4 py-2.5 rounded-full border">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-success live-dot-pulse shrink-0" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm text-on-surface">Connection demo</span>
+                  </span>
+                  <span class="h-3.5 w-px bg-outline" aria-hidden="true"></span>
+                  <span id="globe-panel-route" class="font-mono text-mono-sm text-secondary">London, UK ↔ New York, US</span>
+                  <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">Illustrative routes</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INFINITE ZCHPC INFRASTRUCTURE TICKER -->
+      <div aria-label="ZCHPC infrastructure capabilities" class="ticker-wrap relative z-20 border-y border-outline-subtle bg-surface/90 backdrop-blur-sm overflow-hidden py-3">
+        <div class="ticker-track items-center gap-gutter-xl font-mono text-mono-sm text-on-surface-muted">
+          <span class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success live-dot-pulse"></span>Harare Core</span>
+          <span class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary-bright"></span>Cairo, EG</span>
+          <span class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Frankfurt, DE</span>
+          <span class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Room access controls</span>
+          <span class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary-bright"></span>Browser-based meetings</span>
+          <span class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Adaptive HD Video</span>
+          <span aria-hidden="true" class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success live-dot-pulse"></span>Harare Core</span>
+          <span aria-hidden="true" class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary-bright"></span>Cairo, EG</span>
+          <span aria-hidden="true" class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Frankfurt, DE</span>
+          <span aria-hidden="true" class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Room access controls</span>
+          <span aria-hidden="true" class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-primary-bright"></span>Browser-based meetings</span>
+          <span aria-hidden="true" class="inline-flex items-center gap-2 px-4 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Adaptive HD Video</span>
+        </div>
+      </div>
+
+      <!-- 4. FEATURE SHOWCASE (ASYMMETRICAL BENTO GRID) -->
+      <section id="features" data-section-transition data-stack-section class="relative z-20 py-section-md lg:py-section-lg bg-canvas overflow-hidden ">
+        <div aria-hidden="true" class="section-horizon-beam absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary-bright/70 to-transparent pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute -top-24 right-1/4 w-[460px] h-[460px] rounded-full bg-primary-bright/10 blur-3xl pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute bottom-0 left-1/4 w-[380px] h-[380px] rounded-full bg-secondary/10 blur-3xl pointer-events-none"></div>
+        <div class="section-stage relative z-10 max-w-[1280px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-12">
+          <div class="reveal-on-scroll max-w-2xl mb-gutter-xl " style="--stagger-delay: 0ms;">
+            <div data-beat="1">
+              <p class="font-label text-label-sm uppercase tracking-widest text-primary-bright mb-gutter-xs">Platform Capabilities</p>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance mb-gutter-md">
+                Focused tools for every stage of a meeting.
+              </h2>
+            </div>
+            <p data-beat="2" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Explore the sample controls below. The real meeting controls appear when you enter a room.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-md">
+            <!-- Large Feature Panel: Video Meetings (4 cols) -->
+            <article id="video-zoom-card" data-beat-card class="reveal-on-scroll spotlight-card glass-card video-zoom-stage md:col-span-4 rounded-lg border p-gutter-lg flex flex-col justify-between gap-gutter-md " style="--stagger-delay: 75ms; transform: scale(0.97); --mouse-x: 407.9499969482422px; --mouse-y: 252.38333129882812px;">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="material-symbols-outlined text-[24px] text-primary-bright" aria-hidden="true">video_camera_front</span>
+                  <span id="features-telemetry" class="px-2.5 py-0.5 rounded-full bg-primary-container/60 border border-primary-bright/30 font-mono text-mono-sm text-on-primary-container">Adaptive HD</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface mt-1">Video meetings</h3>
+                <p class="font-body text-body-md text-on-surface-muted max-w-lg">
+                  Crisp multi-participant video layouts, screen sharing, and active-speaker focus built for reliable collaboration across campuses and teams.
+                </p>
+              </div>
+
+              <!-- Interactive Mini Live-Stage Preview (morphs on Speaker / Grid / Share click) -->
+              <div id="video-stage-preview" class="rounded-md bg-canvas/75 border border-outline-subtle p-gutter-sm transition-all duration-surface-enter">
+                <!-- Speaker Mode View -->
+                <div data-stage-view="speaker" class="flex items-center justify-between gap-gutter-md" hidden>
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="relative shrink-0">
+                      <span aria-hidden="true" class="absolute -inset-1 rounded-full border border-primary-bright/60 animate-ping opacity-45"></span>
+                      <span role="img" aria-label="Tendai active speaker" class="sample-avatar sample-avatar-one relative w-10 h-10 rounded-full object-cover border border-primary-bright"></span>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-sm text-on-surface truncate">Tendai Moyo • Active Speaker</p>
+                      <p class="font-mono text-mono-sm text-secondary truncate">Harare Core • 1080p60</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-raised border border-outline-subtle font-mono text-mono-sm text-success shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success live-dot-pulse" aria-hidden="true"></span>
+                    <span>Spotlight</span>
+                  </span>
+                </div>
+
+                <!-- 4-Tile Grid Mode View -->
+                <div data-stage-view="grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div class="flex items-center gap-2 p-1.5 rounded bg-surface-raised border border-primary-bright/60">
+                    <span role="img" aria-label="Tendai" class="sample-avatar sample-avatar-one w-6 h-6 rounded-full object-cover"></span>
+                    <span class="font-mono text-mono-sm text-on-surface truncate">Tendai</span>
+                  </div>
+                  <div class="flex items-center gap-2 p-1.5 rounded bg-surface-raised border border-outline-subtle">
+                    <span role="img" aria-label="Rumbidzai" class="sample-avatar sample-avatar-two w-6 h-6 rounded-full object-cover"></span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted truncate">Rumbidzai</span>
+                  </div>
+                  <div class="flex items-center gap-2 p-1.5 rounded bg-surface-raised border border-outline-subtle">
+                    <span role="img" aria-label="Farai" class="sample-avatar sample-avatar-three w-6 h-6 rounded-full object-cover"></span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted truncate">Farai</span>
+                  </div>
+                  <div class="flex items-center gap-2 p-1.5 rounded bg-surface-raised border border-outline-subtle">
+                    <span role="img" aria-label="Tatenda" class="sample-avatar sample-avatar-four w-6 h-6 rounded-full object-cover"></span>
+                    <span class="font-mono text-mono-sm text-on-surface-muted truncate">Tatenda</span>
+                  </div>
+                </div>
+
+                <!-- Screen Share Mode View -->
+                <div data-stage-view="share" class="flex items-center justify-between gap-gutter-md" hidden>
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-container/70 border border-primary-bright/50 text-primary-bright shrink-0">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">present_to_all</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-sm text-on-surface truncate">ZCHPC Cluster Telemetry • Live Deck</p>
+                      <p class="font-mono text-mono-sm text-on-surface-muted truncate">Adaptive HD • 60fps • 12ms</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-primary-container/70 border border-primary-bright/40 font-mono text-mono-sm text-primary-bright shrink-0">Sharing</span>
+                </div>
+              </div>
+
+              <div id="video-call-grid" class="grid grid-cols-3 gap-gutter-sm p-gutter-sm rounded-md bg-canvas/55 backdrop-blur-sm border border-outline-subtle transition-transform" style="translate: none; rotate: none; scale: none; transform: translate(0px);">
+                <button type="button" data-video-tile data-tile-mode="speaker" aria-pressed="false" class="h-14 rounded border flex flex-col items-center justify-center gap-1 transition duration-state-change hover:border-primary-bright hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright bg-surface-raised/60 border-outline-subtle" style="translate: none; rotate: none; scale: none; transform: translate(0px); border-color: rgba(56, 189, 248, 0.75);">
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">person_pin</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted">Speaker</span>
+                </button>
+                <button type="button" data-video-tile data-tile-mode="grid" aria-pressed="true" class="h-14 rounded border flex flex-col items-center justify-center gap-1 transition duration-state-change hover:border-primary-bright/60 hover:bg-surface-raised/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright bg-surface-raised/85 border-primary-bright/75 shadow-[0_0_16px_rgba(56,189,248,0.18)]" style="translate: none; rotate: none; scale: none; transform: translate(0px); border-color: rgb(21, 30, 46);">
+                  <span class="material-symbols-outlined text-[16px] text-primary-bright" aria-hidden="true">grid_view</span>
+                  <span class="font-mono text-mono-sm text-primary-bright">Grid</span>
+                </button>
+                <button type="button" data-video-tile data-tile-mode="share" aria-pressed="false" class="h-14 rounded border flex flex-col items-center justify-center gap-1 transition duration-state-change hover:border-primary-bright/60 hover:bg-surface-raised/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright bg-surface-raised/60 border-outline-subtle" style="translate: none; rotate: none; scale: none; transform: translate(0px); border-color: rgb(21, 30, 46);">
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">present_to_all</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted">Share</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Medium Panel: Audio & Participant Controls (2 cols) -->
+            <article data-beat-card class="reveal-on-scroll spotlight-card glass-card md:col-span-2 rounded-lg border p-gutter-lg flex flex-col justify-between gap-gutter-md transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 150ms; --mouse-x: 18.48333740234375px; --mouse-y: 284.04998779296875px;">
+              <div class="relative flex flex-col gap-gutter-xs">
+                <div aria-hidden="true" class="card-light-funnel absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-20 opacity-85"></div>
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                  <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">tune</span>
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-raised border border-primary-bright/50 shadow-[0_0_20px_rgba(56,189,248,0.28)] text-primary-bright">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+                  </span>
+                </div>
+                <h3 class="relative z-10 font-headline text-title-lg text-on-surface mt-1">Audio &amp; host controls</h3>
+                <p class="relative z-10 font-body text-body-md text-on-surface-muted">
+                  Clear microphone status, device switching, and participant management.
+                </p>
+              </div>
+              <div class="p-gutter-sm rounded bg-canvas/65 backdrop-blur-sm border border-primary-bright/30 flex items-center justify-between gap-gutter-sm font-mono text-mono-sm text-on-surface-muted transition duration-state-change hover:-translate-y-0.5 hover:border-primary-bright/55">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">mic</span>
+                  <span>Studio Array</span>
+                </span>
+                <span class="inline-flex items-center gap-2">
+                  <span aria-hidden="true" class="inline-flex items-end gap-0.5 h-3.5">
+                    <span class="eq-bar w-0.5 h-3 bg-secondary rounded-full" style="animation-delay: 0ms;"></span>
+                    <span class="eq-bar w-0.5 h-3.5 bg-primary-bright rounded-full" style="animation-delay: 180ms;"></span>
+                    <span class="eq-bar w-0.5 h-2.5 bg-success rounded-full" style="animation-delay: 320ms;"></span>
+                    <span class="eq-bar w-0.5 h-3 bg-secondary rounded-full" style="animation-delay: 120ms;"></span>
+                  </span>
+                  <span class="text-secondary">Active</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Medium Panel: Chat & Collaboration (2 cols) -->
+            <article data-beat-card class="reveal-on-scroll spotlight-card glass-card md:col-span-2 rounded-lg border p-gutter-lg flex flex-col justify-between gap-gutter-md transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 225ms;">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-[24px] text-primary-bright" aria-hidden="true">chat</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Chat &amp; collaboration</h3>
+                <p class="font-body text-body-md text-on-surface-muted">
+                  Share links, questions, and context alongside the conversation without interrupting speakers.
+                </p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="p-2 rounded bg-primary-container/55 backdrop-blur-sm border border-primary-bright/55 shadow-[0_0_16px_rgba(56,189,248,0.18)] flex items-center justify-between gap-2 font-body text-body-sm text-on-surface transition duration-state-change hover:-translate-y-0.5">
+                  <span class="truncate"><span class="font-label text-primary-bright">Tendai:</span> Agenda &amp; cluster notes linked.</span>
+                  <span class="font-mono text-mono-sm text-secondary shrink-0">14:02</span>
+                </div>
+                <div class="p-2 rounded bg-canvas/50 border border-outline-subtle flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-muted">
+                  <span class="truncate"><span class="font-label text-on-surface-muted">Farai:</span> Latency steady at 14ms.</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted shrink-0">13:58</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Supporting Panel: Meeting Notes (2 cols) -->
+            <article data-beat-card class="reveal-on-scroll spotlight-card glass-card md:col-span-2 rounded-lg border p-gutter-lg flex flex-col justify-between gap-gutter-md transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 300ms;">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">edit_note</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Meeting notes</h3>
+                <p class="font-body text-body-md text-on-surface-muted text-balance">
+                  See an example of timestamped discussion points, decisions, and follow-up actions.</p>
+              </div>
+              <div class="p-2 rounded bg-canvas/55 backdrop-blur-sm border border-outline-subtle flex items-center justify-between gap-gutter-xs font-mono text-mono-sm text-secondary transition duration-state-change hover:-translate-y-0.5 hover:border-primary-bright/40">
+                <span class="inline-flex items-center gap-1.5 truncate">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span class="truncate">Decisions &amp; action items</span>
+                </span>
+                <span class="text-on-surface-muted/80 shrink-0">14:05</span>
+              </div>
+            </article>
+
+            <!-- Supporting Panel: Meeting Summaries & History (2 cols) -->
+            <article data-beat-card class="reveal-on-scroll spotlight-card glass-card md:col-span-2 rounded-lg border p-gutter-lg flex flex-col justify-between gap-gutter-md transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 350ms;">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="material-symbols-outlined text-[24px] text-primary-bright" aria-hidden="true">history</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Summaries &amp; history</h3>
+                <p class="font-body text-body-md text-on-surface-muted">
+                  See an example of how a meeting summary could organise outcomes and follow-up actions.
+                </p>
+              </div>
+              <div class="p-2 rounded bg-canvas/55 backdrop-blur-sm border border-outline-subtle flex items-center justify-between gap-gutter-xs font-mono text-mono-sm text-on-surface-muted transition duration-state-change hover:-translate-y-0.5 hover:border-primary-bright/40">
+                <span class="inline-flex items-center gap-1.5 truncate">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder_open</span>
+                  <span class="truncate">Organised by session</span>
+                </span>
+                <span class="text-on-surface-muted/80 shrink-0">09:30</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INTELLIGENT MEETING NOTES & SUMMARIES DEMONSTRATION (CRISP WHITE) -->
+
+
+      <section id="how-it-works" class="relative z-20 bg-surface px-6 py-14 text-center"><h2 class="font-headline text-title-lg text-on-surface">How it works</h2><p class="mx-auto mt-3 max-w-xl text-on-surface-muted">Start a meeting to get a shareable room link, or join with a room code or link. Set up your camera and microphone in Jitsi before you enter.</p></section>
+
+
+      <!-- 7. SECURITY, RELIABILITY & INSTITUTIONAL CREDIBILITY -->
+      <section id="security" data-section-transition data-stack-section class="relative z-30 py-section-md lg:py-section-lg bg-surface border-y border-outline-subtle overflow-hidden ">
+        <div aria-hidden="true" class="section-horizon-beam absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-secondary/70 to-transparent pointer-events-none"></div>
+        <div data-horizon-arc aria-hidden="true" class="horizon-arc absolute left-1/2 -translate-x-1/2 -top-36 w-[1120px] h-[380px] opacity-65 pointer-events-none" style="transform: translate(-50%, 0%);"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_65%,rgba(14,165,233,0.07),transparent_70%)] pointer-events-none"></div>
+        <div class="section-stage relative z-10 max-w-[1280px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-12">
+          <div class="reveal-on-scroll max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md " style="--stagger-delay: 0ms;">
+            <img src="/landing/favicon.png" loading="lazy" decoding="async" alt="ZCHPC" class="h-12 w-auto object-contain opacity-95">
+            <div data-beat="1" class="flex flex-col items-center gap-gutter-sm">
+              <span id="security-telemetry" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas/70 border border-outline font-mono text-mono-sm text-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-success live-dot-pulse" aria-hidden="true"></span>
+                <span id="security-telemetry-text">Hosted by ZCHPC</span>
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Built with purpose. Backed by ZCHPC.
+              </h2>
+            </div>
+            <p data-beat="2" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              ZMeet is developed by the Zimbabwe Centre for High Performance Computing (ZCHPC) to provide dependable digital communication for institutions, educators, researchers, and organisations.
+            </p>
+          </div>
+
+          <div class="relative mt-gutter-xl">
+            <!-- Fiber-optic routing paths connecting infrastructure nodes (lights up on pinned scroll) -->
+            <svg id="security-fiber-svg" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" class="hidden md:block absolute -top-7 left-0 right-0 w-full h-14 pointer-events-none z-0">
+              <path data-fiber-path d="M 200 18 C 360 18, 440 60, 600 60 C 760 60, 840 18, 1000 18" fill="none" stroke="rgba(56, 189, 248, 0.72)" stroke-width="2" stroke-linecap="round" style="stroke-dashoffset: 806px; stroke-dasharray: 806px;"></path>
+              <path data-fiber-path d="M 200 92 C 380 92, 460 60, 600 60 C 740 60, 820 92, 1000 92" fill="none" stroke="rgba(29, 78, 216, 0.68)" stroke-width="1.5" stroke-linecap="round" style="stroke-dashoffset: 803px; stroke-dasharray: 803px;"></path>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div data-infra-card data-beat-card class="reveal-on-scroll glass-card p-gutter-lg rounded-lg border transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 75ms; border-color: rgba(56, 189, 248, 0.28) rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.08); transform: translate(0px, 24px);">
+                <span class="material-symbols-outlined text-[22px] text-primary-bright mb-gutter-sm" aria-hidden="true">account_balance</span>
+                <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Institutional Stewardship</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Developed and supported by ZCHPC, Zimbabwe&#39;s national high-performance computing and digital infrastructure centre.</p>
+              </div>
+
+              <div data-infra-card data-beat-card class="reveal-on-scroll glass-card p-gutter-lg rounded-lg border transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 150ms; border-color: rgba(56, 189, 248, 0.28) rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.08); transform: translate(0px, 24px);">
+                <span class="material-symbols-outlined text-[22px] text-secondary mb-gutter-sm" aria-hidden="true">admin_panel_settings</span>
+                <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Controlled Room Access</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Meetings are organised around clear host controls and intentional room links so participants join with confidence.</p>
+              </div>
+
+              <div data-infra-card data-beat-card class="reveal-on-scroll glass-card p-gutter-lg rounded-lg border transition duration-surface-enter hover:-translate-y-0.5 " style="--stagger-delay: 225ms; border-color: rgba(56, 189, 248, 0.28) rgba(255, 255, 255, 0.08) rgba(255, 255, 255, 0.08); transform: translate(0px, 24px);">
+                <span class="material-symbols-outlined text-[22px] text-primary-bright mb-gutter-sm" aria-hidden="true">policy</span>
+                <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Transparent Governance</h3>
+                <p class="font-body text-body-md text-on-surface-muted">Governed by ZCHPC&#39;s published terms and privacy policies, with direct institutional support channels.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. BROADER ZCHPC TECHNOLOGY SERVICES -->
+
+
+      <!-- 9. FREQUENTLY ASKED QUESTIONS -->
+
+
+      <!-- 10. FINAL CALL TO ACTION -->
+      <section data-section-transition data-stack-section class="relative z-40 py-section-lg bg-canvas overflow-hidden ">
+        <div aria-hidden="true" class="section-horizon-beam absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary-bright/70 to-transparent pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.12),transparent_60%)] pointer-events-none"></div>
+        <div class="section-stage relative z-10 max-w-[1280px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-12 text-center">
+          <div class="reveal-on-scroll max-w-2xl mx-auto flex flex-col items-center gap-gutter-lg " style="--stagger-delay: 0ms;">
+            <h2 data-beat="1" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Make your next meeting count.
+            </h2>
+            <div data-beat="2" class="flex flex-col items-center gap-gutter-lg">
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty">
+                Bring your conversations together with ZMeet, developed by ZCHPC.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+                <button type="button" data-open-modal="start" class="btn-cyan-glow inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-b from-secondary to-primary-bright text-on-primary-bright font-label text-label-lg border border-secondary/60 shadow-[0_0_20px_rgba(56,189,248,0.32),inset_0_1px_0_rgba(255,255,255,0.45)] transition duration-state-change hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_0_28px_rgba(56,189,248,0.52)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>
+                  <span>Start a meeting</span>
+                </button>
+                <a href="https://zchpc.ac.zw/" target="_blank" rel="noopener noreferrer" class="glass-panel inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded border text-on-surface font-label text-label-lg transition duration-state-change hover:-translate-y-0.5 hover:border-primary-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
+                  <span>Learn about ZCHPC</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. COMPREHENSIVE ZCHPC FOOTER -->
+    <footer id="zchpc-services" class="bg-canvas border-t border-outline-subtle pt-section-md pb-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-section-sm">
+
+          <!-- Column 1: ZMeet -->
+          <div class="lg:col-span-3 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="/landing/favicon.png" loading="lazy" decoding="async" alt="ZCHPC Official Logo" class="h-8 w-auto object-contain">
+              <span class="h-4 w-px bg-outline" aria-hidden="true"></span>
+              <span class="font-headline text-title-md text-on-surface">ZMeet</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted leading-relaxed">
+              ZMeet is a modern conferencing platform developed by the Zimbabwe Centre for High Performance Computing.
+            </p>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+              <li><a href="#platform" class="text-on-surface-muted hover:text-on-surface transition-colors">Platform</a></li>
+              <li><a href="#features" class="text-on-surface-muted hover:text-on-surface transition-colors">Features</a></li>
+              <li><a href="#how-it-works" class="text-on-surface-muted hover:text-on-surface transition-colors">How it works</a></li>
+              <li><button type="button" data-open-modal="signin" class="text-on-surface-muted hover:text-on-surface transition-colors">Host sign-in</button></li>
+              <li><button type="button" data-open-modal="start" class="text-primary-bright hover:text-secondary transition-colors">Start a meeting</button></li>
+            </ul>
+          </div>
+
+          <!-- Column 2: About ZCHPC -->
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-on-surface">About ZCHPC</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+              <li><a href="https://zchpc.ac.zw/aboutus" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">About the centre</a></li>
+              <li><a href="https://zchpc.ac.zw/rdi" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Research &amp; innovation</a></li>
+              <li><a href="https://zchpc.ac.zw/professionalcourses" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Training</a></li>
+              <li><a href="https://zchpc.ac.zw/blog" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Blog</a></li>
+              <li><a href="https://zchpc.ac.zw/faqs" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Institutional FAQ</a></li>
+              <li><a href="https://zchpc.ac.zw/contactus" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Technology Services -->
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-on-surface">Technology services</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+              <li><a href="https://zchpc.ac.zw/hpccloudhosting" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">High-performance computing</a></li>
+              <li><a href="https://zchpc.ac.zw/cloudhosting" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Cloud hosting</a></li>
+              <li><a href="https://zchpc.ac.zw/sslcertificate" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Cybersecurity &amp; SSL</a></li>
+              <li><a href="https://zchpc.ac.zw/servercolocation" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Server colocation</a></li>
+              <li><a href="https://zchpc.ac.zw/erp" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Software &amp; ERP</a></li>
+              <li><a href="https://zchpc.ac.zw/webhosting" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Website design &amp; hosting</a></li>
+              <li><a href="https://zchpc.ac.zw/robotics" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Robotics &amp; VR</a></li>
+              <li><a href="https://zchpc.ac.zw/courseregistration" target="_blank" rel="noopener noreferrer" class="text-on-surface-muted hover:text-on-surface transition-colors">Training &amp; certification</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Contact ZCHPC -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-label-lg text-on-surface">Contact ZCHPC</h3>
+            <address class="not-italic font-body text-body-sm text-on-surface-muted leading-relaxed">
+              Zimbabwe Centre for High Performance Computing<br>
+              Zimbabwe Science Park 1, 630 Churchill Avenue<br>
+              Mount Pleasant, Harare, Zimbabwe
+            </address>
+            <div class="flex flex-col gap-1 font-body text-body-sm">
+              <div>
+                <span class="text-on-surface-muted">General: </span>
+                <a href="tel:+263712053221" class="text-on-surface hover:text-primary-bright transition-colors">+263 71 205 3221</a>
+              </div>
+              <div>
+                <span class="text-on-surface-muted">Support: </span>
+                <a href="tel:+263785005163" class="text-on-surface hover:text-primary-bright transition-colors">+263 78 500 5163</a>
+              </div>
+              <div>
+                <span class="text-on-surface-muted">WhatsApp: </span>
+                <a href="https://wa.me/263712053221" target="_blank" rel="noopener noreferrer" class="text-primary-bright hover:text-secondary transition-colors">Chat with ZCHPC</a>
+              </div>
+              <div>
+                <span class="text-on-surface-muted">Support Email: </span>
+                <a href="mailto:support@zchpc.ac.zw" class="text-on-surface hover:text-primary-bright transition-colors">support@zchpc.ac.zw</a>
+              </div>
+              <div>
+                <span class="text-on-surface-muted">Training Inquiries: </span>
+                <a href="mailto:training@zchpc.ac.zw" class="text-on-surface hover:text-primary-bright transition-colors">training@zchpc.ac.zw</a>
+              </div>
+            </div>
+
+            <!-- Verified Social Accounts -->
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <a href="https://www.facebook.com/profile.php?id=100091365003052" target="_blank" rel="noopener noreferrer" aria-label="ZCHPC on Facebook" class="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:border-primary-bright/50 transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.4v3h2.7v8h3.4z"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com/company/zchpc?originalSubdomain=zw" target="_blank" rel="noopener noreferrer" aria-label="ZCHPC on LinkedIn" class="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:border-primary-bright/50 transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com/zchpc_zw?igsh=dWhhYXp6dGk5YXNh" target="_blank" rel="noopener noreferrer" aria-label="ZCHPC on Instagram" class="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:border-primary-bright/50 transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+              </a>
+              <a href="https://x.com/ZCHPC_Zimbabwe" target="_blank" rel="noopener noreferrer" aria-label="ZCHPC on X" class="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:border-primary-bright/50 transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Legal Bar -->
+        <div class="pt-gutter-lg border-t border-outline-subtle flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-muted">
+          <p>© 2026 Zimbabwe Centre for High Performance Computing (ZCHPC). All rights reserved.</p>
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="https://zchpc.ac.zw/documents/Privacy%20Policy%20Review.pdf/download" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface transition-colors">Privacy Policy</a>
+            <a href="https://zchpc.ac.zw/termsofservice" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface transition-colors">Terms of Service</a>
+            <a href="https://zchpc.ac.zw/" target="_blank" rel="noopener noreferrer" class="text-primary-bright hover:text-secondary transition-colors">zchpc.ac.zw</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <dialog id="zmeet-modal" aria-labelledby="modal-title" aria-describedby="modal-subtitle" class="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-2xl border border-outline bg-surface p-6 text-on-surface shadow-2xl">
+    <button id="modal-close-btn" type="button" aria-label="Close dialog" class="absolute right-3 top-3 h-11 w-11 rounded-full border border-outline focus-visible:ring-2 focus-visible:ring-primary-bright">×</button>
+    <h2 id="modal-title" class="pr-12 font-headline text-title-lg font-bold">Start a meeting</h2>
+    <p id="modal-subtitle" class="mt-3 text-body-sm text-on-surface-muted">Choose a room code or let ZMeet generate one.</p>
+    <form id="zmeet-modal-form" class="mt-5 flex flex-col gap-4" novalidate>
+      <label for="modal-room" class="font-label text-label-lg">Room code (optional)</label>
+      <input id="modal-room" name="room" type="text" maxlength="80" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="modal-feedback" class="min-h-11 rounded-lg border border-outline bg-canvas text-on-surface">
+      <p id="modal-feedback" class="text-body-sm text-error" role="alert" hidden></p>
+      <button id="modal-submit-btn" type="submit" class="min-h-11 rounded-full bg-primary-bright px-5 font-label font-bold text-on-primary-bright focus-visible:ring-2 focus-visible:ring-secondary">Continue to meeting</button>
+    </form>
+  </dialog>
+
+  <script src="/landing/assets/zmeet-v2/meetings.js" defer></script>
+  <script src="/landing/assets/zmeet-v2/landing.js" defer></script>
+
+
+  <!-- Live WebGL2 Venom Liquid-Metal Simulation Overlays (attached to #join-meeting-btn) -->
+  <canvas id="venom-liquid" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;" width="1" height="1"></canvas>
+  <canvas id="venom-threads" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26;" width="1" height="1"></canvas>
+  <span id="venom-btn-label" aria-hidden="true" style="position: fixed; top: 0px; left: 0px; pointer-events: none; z-index: 27; display: inline-flex; transform: translate3d(404px, 553.7px, 0px) translate(-50%, -50%);" class="inline-flex items-center justify-center gap-2 font-label text-label-lg text-white tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] whitespace-nowrap">
+    <span>Join meeting</span>
+    <span class="material-symbols-outlined text-[19px] text-primary-bright" aria-hidden="true">arrow_forward</span>
+  </span>
+</body></html>

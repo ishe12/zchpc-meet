@@ -1,0 +1,462 @@
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Atmospheric hero grid & radial lighting */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+    }
+
+    .hero-glow-primary {
+      background: radial-gradient(circle at 68% 44%, rgba(14, 165, 233, 0.12) 0%, rgba(56, 189, 248, 0.05) 38%, transparent 68%);
+    }
+
+    .hero-glow-secondary {
+      background: radial-gradient(circle at 24% 72%, rgba(0, 229, 255, 0.08) 0%, transparent 50%);
+    }
+
+    /* Coordinated entrance choreography */
+    @keyframes zmeetRevealUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zmeetNavIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zmeetPreviewIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes zmeetScrollSlideUp {
+      from {
+        opacity: 0.12;
+        transform: translateY(34px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes zmeetSectionIn {
+      from {
+        opacity: 0.25;
+        transform: translateY(40px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes zmeetHorizonSweep {
+      from {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      to {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes zmeetBeamGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes zmeetAmbientDrift {
+      0%, 100% { opacity: 0.85; transform: translate3d(0, 0, 0); }
+      50% { opacity: 1; transform: translate3d(-10px, 6px, 0); }
+    }
+
+    .anim-nav {
+      animation: zmeetNavIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-eyebrow {
+      animation: zmeetRevealUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-line-1 {
+      animation: zmeetRevealUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+    }
+    .anim-line-2 {
+      animation: zmeetRevealUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    }
+    .anim-copy {
+      animation: zmeetRevealUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    }
+    .anim-actions {
+      animation: zmeetRevealUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+    }
+    .anim-preview {
+      animation: zmeetPreviewIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+    }
+    .anim-ambient {
+      animation: zmeetAmbientDrift 16s ease-in-out infinite;
+    }
+
+    /* Lenis smooth scroll & hardware-accelerated scrubbed scene stacking */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    [data-stack-section] {
+      transform-origin: center top;
+    }
+    .video-zoom-stage {
+      transform-origin: center center;
+    }
+
+    /* Scroll reveal & next-page section transitions - visible by default on static load, animates smoothly on live user scroll */
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .reveal-on-scroll.scroll-animate-in {
+      animation: zmeetScrollSlideUp 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) both;
+    }
+    .section-horizon-beam {
+      transform-origin: center center;
+    }
+    [data-section-transition].section-animate-in .section-stage {
+      animation: zmeetSectionIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    [data-section-transition].section-animate-in .section-horizon-beam {
+      animation: zmeetHorizonSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .beam-animate-in {
+      transform-origin: left center;
+      animation: zmeetBeamGrow 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+    }
+
+    /* Subtle spotlight on bento cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(91, 156, 255, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 250ms ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Layered dark glass & Machined Charcoal hardware modules (#0C0E14, crisp 1px border, cyan top specular catch) */
+    .glass-panel {
+      background: rgba(12, 14, 20, 0.86);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(56, 189, 248, 0.14),
+        0 18px 40px -16px rgba(2, 4, 9, 0.85);
+    }
+
+    .glass-card {
+      background: #0C0E14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(56, 189, 248, 0.14),
+        inset 0 -12px 24px rgba(0, 0, 0, 0.35),
+        0 14px 34px -14px rgba(2, 4, 9, 0.82);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      border-top-color: rgba(56, 189, 248, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(0, 229, 255, 0.28),
+        inset 0 -12px 24px rgba(0, 0, 0, 0.35),
+        0 20px 44px -14px rgba(14, 165, 233, 0.22);
+    }
+
+    /* Luminous Rim-Lit Horizon Arcs (Bold concentric 3D glowing ring: Electric Cyan #38BDF8 -> Deep Cobalt #1D4ED8) */
+    .horizon-arc {
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 50% 50%,
+          #050608 44%,
+          rgba(29, 78, 216, 0.36) 51%,
+          rgba(56, 189, 248, 0.58) 58%,
+          rgba(224, 244, 255, 0.78) 62%,
+          rgba(56, 189, 248, 0.22) 66%,
+          transparent 73%);
+      box-shadow:
+        0 -16px 56px -6px rgba(56, 189, 248, 0.35),
+        0 -28px 96px -12px rgba(29, 78, 216, 0.42);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 45%, transparent 78%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.82) 45%, transparent 78%);
+      pointer-events: none;
+    }
+
+    /* Glowing top-down light funnel into centered hardware icon (0:08-0:10 video motif) */
+    .card-light-funnel {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.38) 0%, rgba(29, 78, 216, 0.20) 58%, transparent 100%);
+      clip-path: polygon(22% 0%, 78% 0%, 58% 100%, 42% 100%);
+      pointer-events: none;
+    }
+
+    .hero-volumetric-beam {
+      background: linear-gradient(128deg, rgba(56, 189, 248, 0.075) 0%, rgba(29, 78, 216, 0.04) 26%, transparent 54%);
+      pointer-events: none;
+    }
+
+    /* Supercomputing white-to-cyan headline gradient */
+    .hero-gradient-text {
+      background: linear-gradient(180deg, #FFFFFF 30%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Electric Cyan CTA soft outer glow on hover */
+    .btn-cyan-glow:hover {
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 0 8px rgba(0, 229, 255, 0.25);
+    }
+
+    /* Glossy liquid-metal symbiote ('Venom') pill CTA */
+    @keyframes symbioteDropletFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(2px, -1px, 0) scale(1.06); }
+    }
+    .symbiote-cta {
+      position: relative;
+      border-radius: 9999px;
+      background:
+        radial-gradient(120% 90% at 28% 12%, rgba(255, 255, 255, 0.20) 0%, rgba(56, 189, 248, 0.14) 24%, transparent 52%),
+        linear-gradient(168deg, #1b2434 0%, #090b10 22%, #020305 56%, #06131f 86%, #0c273c 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.78);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.62),
+        inset 0 6px 14px rgba(56, 189, 248, 0.26),
+        inset 0 -4px 10px rgba(56, 189, 248, 0.38),
+        0 0 22px rgba(56, 189, 248, 0.40),
+        0 10px 24px -6px rgba(0, 0, 0, 0.90);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .symbiote-cta::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 12%;
+      right: 14%;
+      height: 38%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(186, 230, 253, 0.18) 55%, transparent 100%);
+      pointer-events: none;
+    }
+    .symbiote-cta::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 9999px;
+      background: radial-gradient(60% 45% at 78% 82%, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .symbiote-cta:hover {
+      border-color: rgba(125, 211, 252, 0.95);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.78),
+        inset 0 7px 16px rgba(56, 189, 248, 0.34),
+        inset 0 -5px 12px rgba(56, 189, 248, 0.52),
+        0 0 32px rgba(56, 189, 248, 0.62),
+        0 12px 28px -6px rgba(0, 0, 0, 0.95);
+    }
+    .symbiote-droplet {
+      animation: symbioteDropletFloat 3.4s ease-in-out infinite;
+    }
+    html.venom-webgl-active #join-meeting-btn {
+      z-index: 30;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+    html.venom-webgl-active #join-meeting-btn::before,
+    html.venom-webgl-active #join-meeting-btn::after,
+    html.venom-webgl-active #symbiote-static-svg {
+      display: none;
+    }
+    html.venom-webgl-active #join-meeting-btn > span {
+      opacity: 0;
+    }
+
+    /* Laser Emerald pulsing telemetry dot */
+    @keyframes zmeetEmeraldPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      }
+      50% {
+        opacity: 0.78;
+        transform: scale(1.12);
+        box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+      }
+    }
+    .live-dot-pulse {
+      animation: zmeetEmeraldPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* Real-time voice equalizer bars */
+    @keyframes zmeetEqBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom center;
+      animation: zmeetEqBounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* Infinite ZCHPC infrastructure marquee */
+    @keyframes zmeetTickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: zmeetTickerScroll 34s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Thin scroll progress bar */
+    #scroll-progress {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* 3D Floating Paper Landing & Straightening Modal */
+    @keyframes zmeetBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zmeetBackdropOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes zmeetPaperLand {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -140px, 0) rotateX(-28deg) rotateY(10deg) rotateZ(-5deg) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+      }
+    }
+    @keyframes zmeetPaperLift {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, -80px, 0) rotateX(-16deg) rotateY(6deg) rotateZ(-3deg) scale(0.95);
+      }
+    }
+    #zmeet-modal {
+      perspective: 1400px;
+    }
+    #zmeet-modal.is-open {
+      animation: zmeetBackdropIn 320ms ease forwards;
+    }
+    #zmeet-modal.is-open #zmeet-modal-card {
+      transform-origin: 50% 20%;
+      will-change: transform, opacity;
+      animation: zmeetPaperLand 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #zmeet-modal.is-closing {
+      animation: zmeetBackdropOut 280ms ease forwards;
+    }
+    #zmeet-modal.is-closing #zmeet-modal-card {
+      transform-origin: 50% 20%;
+      animation: zmeetPaperLift 300ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-nav, .anim-eyebrow, .anim-line-1, .anim-line-2, .anim-copy, .anim-actions, .anim-preview, .anim-ambient, .reveal-on-scroll.scroll-animate-in, [data-section-transition].section-animate-in .section-stage, [data-section-transition].section-animate-in .section-horizon-beam, .beam-animate-in, .live-dot-pulse, .eq-bar, .ticker-track {
+        animation: none !important;
+      }
+      #zmeet-modal,
+      #zmeet-modal-card,
+      #zmeet-modal.is-open #zmeet-modal-card,
+      #zmeet-modal.is-closing #zmeet-modal-card {
+        transform: none !important;
+        transition: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+
+#zmeet-modal::backdrop { background: rgb(5 6 8 / 80%); }
+#zmeet-modal[open] { opacity: 1; }
+#hero-room-input { min-height: 44px; }
+section[id], footer[id] { scroll-margin-top: 105px; }
+
+.sample-avatar { display: inline-block; flex-shrink: 0; background-color: #162b3c; background-repeat: no-repeat; background-size: 200% 200%; }
+.sample-avatar-two { background-position: 100% 0; }
+.sample-avatar-three { background-position: 0 100%; }
+.sample-avatar-four { background-position: 100% 100%; }
+button[aria-busy="true"] { opacity: .75; cursor: progress; }
+
+#features.portraits-loaded .sample-avatar { background-image: url("./participant-portraits.jpg"); }
+html:not(.venom-webgl-active) :is(#venom-liquid, #venom-threads, #venom-btn-label) { display: none !important; }
+#mobile-menu-panel { max-height: calc(100dvh - 100px); overflow-y: auto; }
+#hero-room-input { font-size: max(16px, 1rem); }
+#hero-room-input:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; border-radius: 4px; }
+body { overflow-wrap: break-word; }
+@media (max-width: 767px) { #globe-stage { max-width: 370px; } #globe-stage [data-node-pin] { display: none; } }
+@media (max-width: 1179px) { .symbiote-droplet { animation: none; } }
