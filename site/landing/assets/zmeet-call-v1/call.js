@@ -1,4 +1,6 @@
 
+import { capture, summary } from './minutes.js';
+
 (() => {
     'use strict';
 
@@ -56,14 +58,37 @@
         query.id = label.htmlFor;
         query.type = 'search';
         query.maxLength = 200;
-        const save = button('Download transcript');
+        const save = button('Download minutes');
+        const toggle = button('Start minutes');
+        const highlights = node('details');
+        const points = node('div', 'zmeet-summary');
+        highlights.append(node('summary', '', 'Key remarks'), points);
+        toggle.onclick = () => {
+            if (session.stop) return session.stop();
+            if (!session.conference.isModerator() || session.isActive || active !== session) return;
+            if (!confirm('Has everyone agreed to transcription? ZCHPC will process unmuted meeting audio in English. Download your notes before leaving. Capture stops if someone joins.')) return;
+            session.notice = 'Connecting to speech service';
+            try {
+                session.stop = capture(session.conference, window.JitsiMeetJS.events.conference,
+                    text => accept(session, { type: 'transcription-result', message_id: crypto.randomUUID(),
+                        timestamp: Date.now(), participant: { name: 'Meeting audio' }, transcript: [{ text }] }),
+                    (notice, done) => {
+                        session.notice = notice;
+                        if (done) session.stop = null;
+                        schedule();
+                    });
+            } catch {
+                session.notice = 'Speech capture unavailable. Use a modern HTTPS browser.';
+            }
+            schedule();
+        };
         save.disabled = true;
         const message = node('p', 'zmeet-minutes-status');
         message.setAttribute('role', 'status');
         const log = node('ol', 'zmeet-minutes-log');
         log.setAttribute('aria-label', 'Timestamped remarks');
 
-        tools.append(label, query, save);
+        tools.append(toggle, highlights, label, query, save);
         minutes.append(message, tools, log);
         controls.append(chatButton, minutesButton);
         header.after(controls);
@@ -86,7 +111,7 @@
             const rows = [...session.remarks.values()].filter(row => !row.interim)
                 .sort((a, b) => a.timestamp - b.timestamp);
             if (!rows.length) return;
-            const transcript = rows.map(row =>
+            const transcript = 'Key remarks\n' + summary(rows) + '\n\nTranscript\n' + rows.map(row =>
                 '[' + elapsedLabel(session.started, row.timestamp) + '] ' + row.speaker + ': ' + row.text
             ).join('\n') + '\n';
             const href = URL.createObjectURL(new Blob([transcript], { type: 'text/plain;charset=utf-8' }));
@@ -99,16 +124,19 @@
             setTimeout(() => URL.revokeObjectURL(href), 1000);
         });
 
-        session.panel = { side, chat, log, save, query, message, version: -1 };
+        session.panel = { side, chat, log, save, toggle, points, highlights, query, message, version: -1 };
         selectMinutes(session.showMinutes);
     }
 
     function render(session, force = false) {
         if (!session.panel || !session.showMinutes) return;
         const { panel } = session;
-        const status = session.isActive ? (session.remarks.size ? 'Minutes active.' : 'Minutes active. Waiting for speech.')
+        panel.toggle.hidden = !session.stop && (!session.conference.isModerator?.() || session.isActive);
+        const title = session.stop ? 'Stop minutes' : 'Start minutes';
+        if (panel.toggle.textContent !== title) panel.toggle.textContent = title;
+        const status = session.notice || (session.isActive ? (session.remarks.size ? 'Minutes active.' : 'Minutes active. Waiting for speech.')
             : session.available ? (session.remarks.size ? 'Minutes stopped.' : 'Minutes are off.')
-                : 'Live transcription is unavailable on this server.';
+                : 'A moderator can start minutes with everyone’s consent.');
         if (panel.message.textContent !== status) panel.message.textContent = status;
         panel.save.disabled = !session.finalCount;
         panel.query.disabled = !session.remarks.size;
@@ -118,6 +146,8 @@
         const elements = document.createDocumentFragment();
         const follow = panel.log.scrollHeight - panel.log.scrollTop - panel.log.clientHeight < 72;
         const rows = [...session.remarks.values()].sort((a, b) => a.timestamp - b.timestamp);
+        panel.highlights.hidden = !session.finalCount;
+        panel.points.textContent = summary(rows.filter(r => !r.interim));
         for (const row of rows) {
             const timeLabel = elapsedLabel(session.started, row.timestamp);
             if (term && !(row.text + ' ' + row.speaker + ' ' + timeLabel).toLocaleLowerCase().includes(term)) continue;
@@ -180,6 +210,7 @@
         conference.on(events.ENDPOINT_MESSAGE_RECEIVED, endpoint);
         conference.on(events.NON_PARTICIPANT_MESSAGE_RECEIVED, nonParticipant);
         session.detach = () => {
+            session.stop?.();
             conference.off(events.ENDPOINT_MESSAGE_RECEIVED, endpoint);
             conference.off(events.NON_PARTICIPANT_MESSAGE_RECEIVED, nonParticipant);
         };
@@ -195,13 +226,20 @@
         const store = window.APP?.store;
         if (store && subscribedStore !== store) {
             subscribedStore = store;
-            store.subscribe(schedule);
+            let previous = [];
+            store.subscribe(() => {
+                const state = store.getState();
+                const next = [state['features/base/conference']?.conference, state['features/transcribing']?.isTranscribing,
+                    state['features/chat']?.isOpen, state['features/base/participants']?.local?.role];
+                if (next.some((value, i) => value !== previous[i])) schedule();
+                previous = next;
+            });
         }
         const state = store?.getState();
         const conferenceState = state?.['features/base/conference'];
         const room = conferenceState?.conference;
         const toolbar = stage?.querySelector(':scope > #new-toolbox');
-        if (!room || !toolbar || !layout || stage.querySelector('.premeeting-screen')
+        if (!room || !layout || !stage || stage.querySelector('.premeeting-screen')
             || !window.JitsiMeetJS?.events?.conference) {
             if (active) {
                 active.detach();
@@ -231,11 +269,11 @@
                 badge.hidden = true;
                 info.append(badge);
             }
-            badge.hidden = !session.isActive;
+            badge.hidden = !session.isActive && !session.stop;
         }
 
         // The native toolbar button manages chat state, available devices, and responsive behavior.
-        if (!session.opened) {
+        if (toolbar && !session.opened) {
             const open = toolbar.querySelector('.toolbox-button[aria-label="Open chat"]');
             if (open && window.matchMedia('(min-width: 1000px)').matches && !state['features/chat']?.isOpen) {
                 session.opened = true;
@@ -252,7 +290,7 @@
             side.querySelector('.zmeet-minutes')?.remove();
             mountPanel(side, session);
         }
-        render(session);
+        if (!session.panel || session.panel.side.isConnected) render(session);
     }
 
     function schedule() {
@@ -263,6 +301,8 @@
     }
 
     const root = document.getElementById('react') ?? document.body;
-    new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+    new MutationObserver(records => {
+        if (records.some(record => !record.target.closest?.('.zmeet-minutes'))) schedule();
+    }).observe(root, { childList: true, subtree: true });
     schedule();
 })();

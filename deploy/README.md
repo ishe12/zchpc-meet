@@ -24,7 +24,13 @@ The ASR service is independent of Jitsi installation and does not open a public 
 3. Test the recognizer with `python services/asr/asr_server.py /path/to/model 2700`. Provide a synthetic 16-bit mono PCM WAV to `python services/asr/check_asr.py /path/to/sample.wav 2700`.
 4. For a daemon, review the included systemd unit. It assumes the service code, model, and Python environment live under `/opt/zmeet-asr`.
 
-Do not enable recording or enable transcript storage based on this overlay alone. The live Jitsi gateway and host-account access checks for retained transcripts must be configured and tested before capturing call audio.
+### Speech gateway and ports
+
+Use meet-speech.conf.example in the HTTPS server with the indicated connection zone in the http context. Confirm the trusted reverse proxy and LAN ranges before enabling it. The network ACL controls access to Vosk. The browser checks moderator status, prompts for consent and posts a chat notice. This does not authenticate direct WebSocket clients. Keep the network restriction until authenticated access is available. Audio is mixed, so automatic speaker identification is unavailable. A new participant stops capture. Start again after obtaining consent. Review extracted remarks against the transcript before distributing minutes.
+
+Install meet-ports.conf in the Nginx http context. Proxy the HTTPS /landing/ location to http://127.0.0.1:8000 without rewriting the URI. Keep existing Jitsi room and WebSocket routes. Restrict TCP 8000 through 8002 to the intended LANs. All IP entry points redirect to the canonical TLS host and share one deployment.
+
+Test with node --test services/asr/minutes.test.mjs and verify the browser workflow using synthetic speech in a private test room. Check that a muted microphone contributes no speech and closing the room disconnects capture.
 
 ## Local configuration
 

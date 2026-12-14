@@ -1,0 +1,18 @@
+# Include inside the canonical TLS server. Restrict the pilot to the internal network.
+# Define limit_conn_zone $binary_remote_addr zone=zmeet_speech:1m; in http {}.
+location = /zmeet-asr {
+    allow 10.50.90.0/24;
+    allow 192.168.60.0/24;
+    set_real_ip_from 192.168.50.119;
+    real_ip_header X-Forwarded-For;
+    allow 127.0.0.1;
+    deny all;
+    if ($http_origin != "https://meet.zchpc.ac.zw") { return 403; }
+    limit_conn zmeet_speech 2;
+    proxy_pass http://127.0.0.1:2700;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 1h;
+    proxy_send_timeout 1h;
+}

@@ -460,3 +460,14 @@ html:not(.venom-webgl-active) :is(#venom-liquid, #venom-threads, #venom-btn-labe
 body { overflow-wrap: break-word; }
 @media (max-width: 767px) { #globe-stage { max-width: 370px; } #globe-stage [data-node-pin] { display: none; } }
 @media (max-width: 1179px) { .symbiote-droplet { animation: none; } }
+
+@media (max-width: 600px) {
+  #site-header { padding: max(8px, env(safe-area-inset-top)) 8px 0; }
+  #site-nav { padding: 10px; gap: 8px; }
+  #site-nav > a { gap: 6px; }
+  #site-nav img { max-width: 56px; object-fit: contain; }
+  main :is(h1,h2) { overflow-wrap: anywhere; }
+  #platform h1 { font-size: clamp(30px, 9vw, 44px); line-height: 1.12; }
+  main input { font-size: 16px; min-width: 0; }
+  [role="dialog"] { max-width: calc(100vw - 20px); max-height: 92dvh; overflow: auto; }
+}
