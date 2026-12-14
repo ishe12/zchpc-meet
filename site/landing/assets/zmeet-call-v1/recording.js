@@ -4,14 +4,15 @@ export function record(room, events, update) {
         .find(type => MediaRecorder.isTypeSupported(type));
     if (!mimeType) throw new Error('No video encoder');
     const canvas = document.createElement('canvas');
-    canvas.width = 854;
-    canvas.height = 480;
+    canvas.width = 640;
+    canvas.height = 360;
     const ctx = canvas.getContext('2d', { alpha: false });
     const audio = new AudioContext();
     const mix = audio.createMediaStreamDestination();
-    const output = canvas.captureStream(12);
+    const output = canvas.captureStream(8);
     output.addTrack(mix.stream.getAudioTracks()[0]);
     const inputs = new Map();
+    const owned = new WeakSet();
     const listeners = [];
     const chunks = [];
     let recorder, timer, bytes = 0, stopped = false, announced = false;
@@ -24,6 +25,7 @@ export function record(room, events, update) {
     }
     function release(source) {
         if (source instanceof HTMLVideoElement) {
+            if (!owned.has(source)) return;
             source.pause();
             source.srcObject = null;
         } else source.disconnect();
@@ -50,7 +52,15 @@ export function record(room, events, update) {
                 source.connect(mix);
                 inputs.set(track, source);
             } else {
+                // Reuse already-playing Jitsi elements when the exact live track matches.
+                const playing = [...document.querySelectorAll('video')].find(v =>
+                    v.isConnected && !v.paused && v.videoWidth && v.srcObject?.getVideoTracks?.()[0] === track);
+                if (playing) {
+                    inputs.set(track, playing);
+                    continue;
+                }
                 const video = document.createElement('video');
+                owned.add(video);
                 video.muted = video.playsInline = true;
                 video.srcObject = stream;
                 inputs.set(track, video);
@@ -61,7 +71,17 @@ export function record(room, events, update) {
         }
     }
     function draw() {
-        const tiles = [...inputs.values()].filter(v => v.videoWidth);
+        const tiles = [];
+        for (const [track, video] of inputs) {
+            if (track.kind !== 'video') continue;
+            if (!owned.has(video) && (!video.isConnected || video.paused ||
+                    video.srcObject?.getVideoTracks?.()[0] !== track)) {
+                inputs.delete(track);
+                sync();
+                return;
+            }
+            if (video.videoWidth) tiles.push(video);
+        }
         ctx.fillStyle = '#0a101a';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         if (!tiles.length) {
@@ -94,7 +114,7 @@ export function record(room, events, update) {
         }
     }
     try {
-        recorder = new MediaRecorder(output, { mimeType, videoBitsPerSecond: 950000, audioBitsPerSecond: 64000 });
+        recorder = new MediaRecorder(output, { mimeType, videoBitsPerSecond: 550000, audioBitsPerSecond: 64000 });
         recorder.ondataavailable = ({ data }) => {
             if (!data.size) return;
             chunks.push(data);
@@ -121,7 +141,7 @@ export function record(room, events, update) {
         }
         sync();
         draw();
-        timer = setInterval(draw, 1000 / 12);
+        timer = setInterval(draw, 125);
         room.sendTextMessage('Local video recording started with consent.');
         announced = true;
         recorder.start(1000);
