@@ -69,12 +69,19 @@ import { capture, summary } from './minutes.js';
             if (!confirm('Has everyone agreed to transcription? ZCHPC will process unmuted meeting audio in English. Download your notes before leaving. Capture stops if someone joins.')) return;
             session.notice = 'Connecting to speech service';
             try {
+                let id = crypto.randomUUID();
                 session.stop = capture(session.conference, window.JitsiMeetJS.events.conference,
-                    text => accept(session, { type: 'transcription-result', message_id: crypto.randomUUID(),
-                        timestamp: Date.now(), participant: { name: 'Meeting audio' }, transcript: [{ text }] }),
+                    (text, interim) => {
+                        accept(session, { type: 'transcription-result', message_id: id, is_interim: interim,
+                            timestamp: Date.now(), participant: { name: 'Meeting audio' }, transcript: [{ text }] });
+                        if (!interim) id = crypto.randomUUID();
+                    },
                     (notice, done) => {
                         session.notice = notice;
-                        if (done) session.stop = null;
+                        if (done) {
+                            session.stop = null;
+                            if (session.remarks.delete(id)) session.version++;
+                        }
                         schedule();
                     });
             } catch {
@@ -159,7 +166,7 @@ import { capture, summary } from './minutes.js';
             time.dateTime = new Date(row.timestamp).toISOString();
             const words = node('div');
             words.append(node('strong', '', row.speaker),
-                row.interim ? node('small', '', ' · Draft') : document.createTextNode(''),
+                row.interim ? node('small', '', ' (draft)') : document.createTextNode(''),
                 node('p', '', row.text));
             item.append(time, words);
             elements.append(item);

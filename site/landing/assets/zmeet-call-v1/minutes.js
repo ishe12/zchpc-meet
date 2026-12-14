@@ -74,9 +74,16 @@ export function capture(room, events, onText, status) {
         context.close();
         status(event.wasClean && event.code === 1000 && announced ? 'Minutes stopped' : 'Speech service interrupted. Please retry.', true);
     };
+    let draft = '';
     socket.onmessage = event => {
         const result = JSON.parse(event.data);
-        if (result.text) onText(result.text);
+        if (result.text) {
+            draft = '';
+            onText(result.text, false);
+        } else if (result.partial && result.partial !== draft) {
+            draft = result.partial;
+            onText(draft, true);
+        }
     };
     const ready = Promise.all([context.resume(), context.audioWorklet.addModule(new URL('./pcm.js', import.meta.url)),
         new Promise(resolve => { socket.onopen = resolve; })]);
