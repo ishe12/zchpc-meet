@@ -7,17 +7,17 @@ export function summary(rows) {
         const key = line.toLowerCase();
         if (seen.has(key) || !key) continue;
         seen.add(key);
-        const priority = /\b(agreed|decided|approved|deadline|will|must|assigned|due|next steps?)\b/i.test(key);
+        const priority = /\b(agreed|decided|approved|deadline|will|must|assigned|due|next steps?|takabvumirana|takasarudza|tinofanira|zvinofanira|nguva)\b/i.test(key);
         points.push({ line, priority, index: points.length });
     }
     return points.sort((a, b) => b.priority - a.priority).slice(0, 6)
         .sort((a, b) => a.index - b.index).map(p => '- ' + p.line).join('\n');
 }
 
-export function capture(room, events, onText, status) {
+export function capture(room, events, onText, status, language = 'en') {
     if (!window.AudioWorkletNode || !window.isSecureContext) throw new Error('AudioWorklet required');
     const context = new AudioContext({ sampleRate: 16000 });
-    const socket = new WebSocket('wss://' + location.host + '/zmeet-asr');
+    const socket = new WebSocket('wss://' + location.host + (language === 'sn' ? '/zmeet-sn/asr' : '/zmeet-asr'));
     const sources = new Map();
     let processor, timer, stopping = false, announced = false;
     const listeners = [];
@@ -44,7 +44,8 @@ export function capture(room, events, onText, status) {
             source.connect(processor);
             sources.set(track, source);
         }
-        status(sources.size ? 'Transcribing meeting audio' : 'Waiting for unmuted audio');
+        const notice = language === 'sn' ? 'Shona text appears after pauses or every 25 seconds' : 'Transcribing meeting audio';
+        status(sources.size ? notice : 'Waiting for unmuted audio');
     }
     function stop() {
         if (stopping) return;
@@ -59,7 +60,7 @@ export function capture(room, events, onText, status) {
         }
         if (processor && socket.readyState === WebSocket.OPEN) {
             processor.port.postMessage('flush');
-            timer = setTimeout(() => socket.close(), 5000);
+            timer = setTimeout(() => socket.close(), language === 'sn' ? 35000 : 5000);
         } else socket.close();
         status('Finishing minutes');
     }

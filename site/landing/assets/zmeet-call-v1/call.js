@@ -1,3 +1,4 @@
+import { record } from './recording.js';
 
 import { capture, summary } from './minutes.js';
 
@@ -33,6 +34,7 @@ import { capture, summary } from './minutes.js';
     let scheduled = false;
 
     function mountPanel(side, session) {
+        session.voice?.();
         const header = side.querySelector('.chat-header');
         const chat = side.querySelector('#chat-tab-panel');
         // Do not style a lobby, a polls-only drawer, or a route that has changed upstream.
@@ -63,10 +65,83 @@ import { capture, summary } from './minutes.js';
         const highlights = node('details');
         const points = node('div', 'zmeet-summary');
         highlights.append(node('summary', '', 'Key remarks'), points);
+        const language = node('select');
+        language.setAttribute('aria-label', 'Spoken language');
+        language.add(new Option('English', 'en'));
+        language.add(new Option('Shona / ChiShona (beta)', 'sn'));
+        language.value = session.language || 'en';
+        language.onchange = () => { session.language = language.value; };
+        const speech = node('details');
+        const phrase = node('textarea');
+        phrase.maxLength = 260;
+        phrase.placeholder = 'Nyora mashoko pano';
+        phrase.setAttribute('aria-label', 'Text to read in Shona');
+        const speak = button('Read aloud');
+        const voiceStatus = node('span');
+        voiceStatus.setAttribute('role', 'status');
+        speech.append(node('summary', '', 'Shona read-aloud'), phrase, speak, voiceStatus);
+        speak.onclick = async () => {
+            if (session.voice) return session.voice();
+            const text = phrase.value.trim() || points.textContent.slice(0, 260);
+            if (!text) {
+                voiceStatus.textContent = 'Enter Shona text or transcribe some remarks first.';
+                return;
+            }
+            const controller = new AbortController();
+            const audio = new Audio();
+            const stop = () => {
+                controller.abort();
+                audio.pause();
+                if (audio.src) URL.revokeObjectURL(audio.src);
+                session.voice = null;
+                speak.textContent = 'Read aloud';
+                voiceStatus.textContent = '';
+            };
+            session.voice = stop;
+            speak.textContent = 'Cancel playback';
+            voiceStatus.textContent = 'Preparing audio on ZCHPC…';
+            try {
+                const response = await fetch('/zmeet-sn/tts', { method: 'POST', body: text, signal: controller.signal });
+                if (!response.ok) throw new Error();
+                const blob = await response.blob();
+                if (controller.signal.aborted) return;
+                audio.src = URL.createObjectURL(blob);
+                audio.onended = stop;
+                voiceStatus.textContent = 'Playing on this device';
+                await audio.play();
+            } catch {
+                if (controller.signal.aborted) return;
+                stop();
+                voiceStatus.textContent = 'Cannot read this text. Check your connection and try again.';
+            }
+        };
+        const video = button('Record video');
+        video.title = 'Local video, up to nine feeds and 96 MB per file';
+        const videoStatus = node('div');
+        videoStatus.setAttribute('role', 'status');
+        video.onclick = () => {
+            if (session.endVideo) return session.endVideo();
+            if (active !== session || !session.conference.isModerator()) return;
+            if (!confirm('Has everyone agreed? Record meeting audio and up to nine video feeds on this device. Keep this tab open. Recording stops at 96 MB or when someone joins.')) return;
+            try {
+                session.endVideo = record(session.conference, window.JitsiMeetJS.events.conference, (message, link) => {
+                    session.endVideo = null;
+                    session.videoMessage = message;
+                    if (session.download) URL.revokeObjectURL(session.download.href);
+                    session.download = link;
+                    if (active !== session && link) setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+                    schedule();
+                });
+                session.videoMessage = 'Recording to this device. Stop before leaving.';
+            } catch {
+                session.videoMessage = 'Recording unavailable. Try a recent Chrome or Edge browser.';
+            }
+            schedule();
+        };
         toggle.onclick = () => {
             if (session.stop) return session.stop();
             if (!session.conference.isModerator() || session.isActive || active !== session) return;
-            if (!confirm('Has everyone agreed to transcription? ZCHPC will process unmuted meeting audio in English. Download your notes before leaving. Capture stops if someone joins.')) return;
+            if (!confirm('Has everyone agreed to transcription? ZCHPC will process unmuted meeting audio in ' + language.selectedOptions[0].text + '. Download your notes before leaving. Capture stops if someone joins.')) return;
             session.notice = 'Connecting to speech service';
             try {
                 let id = crypto.randomUUID();
@@ -77,13 +152,13 @@ import { capture, summary } from './minutes.js';
                         if (!interim) id = crypto.randomUUID();
                     },
                     (notice, done) => {
-                        session.notice = notice;
+                        session.notice = language.value === 'sn' ? notice + ' | Check Shona wording before sharing.' : notice;
                         if (done) {
                             session.stop = null;
                             if (session.remarks.delete(id)) session.version++;
                         }
                         schedule();
-                    });
+                    }, language.value);
             } catch {
                 session.notice = 'Speech capture unavailable. Use a modern HTTPS browser.';
             }
@@ -95,7 +170,9 @@ import { capture, summary } from './minutes.js';
         const log = node('ol', 'zmeet-minutes-log');
         log.setAttribute('aria-label', 'Timestamped remarks');
 
-        tools.append(toggle, highlights, label, query, save);
+        const actions = node('div', 'zmeet-actions');
+        actions.append(toggle, video);
+        tools.append(language, actions, videoStatus, speech, highlights, label, query, save);
         minutes.append(message, tools, log);
         controls.append(chatButton, minutesButton);
         header.after(controls);
@@ -131,13 +208,23 @@ import { capture, summary } from './minutes.js';
             setTimeout(() => URL.revokeObjectURL(href), 1000);
         });
 
-        session.panel = { side, chat, log, save, toggle, points, highlights, query, message, version: -1 };
+        session.panel = { side, chat, log, save, toggle, video, videoStatus, language, points, highlights, query, message, version: -1 };
         selectMinutes(session.showMinutes);
     }
 
     function render(session, force = false) {
         if (!session.panel || !session.showMinutes) return;
         const { panel } = session;
+        panel.language.disabled = Boolean(session.stop);
+        panel.video.hidden = !session.endVideo && !session.conference.isModerator?.();
+        const videoTitle = session.endVideo ? 'Stop recording' : 'Record video';
+        if (panel.video.textContent !== videoTitle) panel.video.textContent = videoTitle;
+        if (panel.lastMessage !== session.videoMessage || panel.download !== session.download) {
+            panel.lastMessage = session.videoMessage;
+            panel.download = session.download;
+            panel.videoStatus.textContent = session.videoMessage || '';
+            if (session.download && !session.endVideo) panel.videoStatus.append(' ', session.download);
+        }
         panel.toggle.hidden = !session.stop && (!session.conference.isModerator?.() || session.isActive);
         const title = session.stop ? 'Stop minutes' : 'Start minutes';
         if (panel.toggle.textContent !== title) panel.toggle.textContent = title;
@@ -221,6 +308,9 @@ import { capture, summary } from './minutes.js';
         conference.on(events.NON_PARTICIPANT_MESSAGE_RECEIVED, nonParticipant);
         session.detach = () => {
             session.stop?.();
+            session.voice?.();
+            session.endVideo?.();
+            if (session.download) URL.revokeObjectURL(session.download.href);
             conference.off(events.ENDPOINT_MESSAGE_RECEIVED, endpoint);
             conference.off(events.NON_PARTICIPANT_MESSAGE_RECEIVED, nonParticipant);
         };
@@ -279,7 +369,9 @@ import { capture, summary } from './minutes.js';
                 badge.hidden = true;
                 info.append(badge);
             }
-            badge.hidden = !session.isActive && !session.stop;
+            const badgeTitle = session.endVideo ? 'Recording video' : 'Minutes active';
+            if (badge.textContent !== badgeTitle) badge.textContent = badgeTitle;
+            badge.hidden = !session.isActive && !session.stop && !session.endVideo;
         }
 
         // The native toolbar button manages chat state, available devices, and responsive behavior.

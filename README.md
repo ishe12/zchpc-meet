@@ -56,3 +56,9 @@ Merging changes on GitHub does not deploy them. Operators deploy an approved com
 ## Licensing
 
 The Jitsi submodule retains its upstream Apache 2.0 license and notices. The ZMeet project code in this repository is distributed under [Apache 2.0](LICENSE). Third-party packages retain their own terms, including [GSAP](https://gsap.com/standard-license/). ZCHPC names and marks identify the project and remain subject to their applicable trademark rights.
+
+## Local recording and Shona
+
+In Chat, open Meeting Minutes. A moderator can select English or Shona (beta) and start minutes with consent. Shona read-aloud plays typed text or the first 260 characters of key remarks through ZCHPC. It does not translate text. Use headphones to avoid microphone feedback.
+
+Record video saves meeting audio and a grid of up to nine available video streams on the moderator's device. Everyone must agree first. A chat notice announces recording. Keep the tab open and visible, stop before leaving and check the downloaded WebM or MP4. A new participant, loss of moderator rights or the 96 MB per-file limit stops recording. Start another file to continue. The browser keeps the current recording in memory until it stops. Closing or refreshing the tab can lose it.

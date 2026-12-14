@@ -35,3 +35,14 @@ Test with node --test services/asr/minutes.test.mjs and verify the browser workf
 ## Local configuration
 
 Configure hostnames, certificates, allowed origins, accounts, and room policies directly on your server. The public checkout contains examples and public web assets.
+
+### Shona speech pilot
+
+The Shona option uses [WAXALNet Whisper Small for Shona](https://huggingface.co/waxal-benchmarking/whisper-small-waxal-sna) from waxal-benchmarking, converted to CPU INT8 with CTranslate2. Credit the WAXAL benchmark authors and Google WAXAL data contributors (CC BY 4.0 for the corpus). Read-aloud uses [VITS OpenBible Shona](https://huggingface.co/multilingual-tts/VITS-OpenBible-Shona) from multilingual-tts (CC BY-SA 4.0). Model weights remain separate from the application. See each linked model card for training, attribution and limitations.
+
+1. On Ubuntu with Python 3.12 and python3-venv, copy the Shona service files from services/asr into a new /opt/zmeet-sn directory. Run bash setup-shona.sh there to fetch the pinned weights, verify SHA-256 and convert Whisper. Allow several GB of temporary space.
+2. Install zmeet-sn.service in /etc/systemd/system, reload systemd and enable the service. It listens on 127.0.0.1 port 2701. Run env/bin/python check_shona.py for an audio round trip. This checks for nonempty results only.
+3. Review both network allowlists and the proxy trust settings in meet-speech.conf.example. Install the snippet, test Nginx and reload. The recognizer accepts three streams, serializes inference and returns phrases after pauses or 25 seconds of continuous speech. TTS accepts up to 260 characters. No audio or text is retained by this service.
+4. Deploy the entire zmeet-call-v1 directory together. In a private room, test English and Shona separately, read-aloud, local recording, playback and stopping on new participants. Check names, numbers and mixed-language remarks manually.
+
+For a small human-speech check, install pyarrow and soundfile in the evaluation environment. Download [Google WAXAL Shona test shard 0001](https://huggingface.co/datasets/google/WaxalNLP/resolve/refs%2Fconvert%2Fparquet/sna_asr/test/0001.parquet) and pass its path to benchmark_shona.py on the VM. The test streams the first ten recordings without real-time pacing, uses lowercase alphabetic words and reports edit distance divided by total reference words. It exercises segmentation and decoding. The sample is too small to predict accuracy in a real conference.

@@ -159,3 +159,11 @@
   .zmeet-minutes-tools input { font-size: 16px; }
   .zmeet-call-tabs button { min-height: 44px; white-space: normal; }
 }
+
+.zmeet-actions { display: flex; gap: 6px; }
+.zmeet-actions button { flex: 1; }
+.zmeet-minutes-tools :is(select,textarea) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; background: var(--call-bg); color: var(--call-text); font: inherit; font-size: 16px; border-radius: 6px; padding: 6px; }
+.zmeet-minutes-tools :is(summary,select) { cursor: pointer; }
+.zmeet-minutes-tools a { color: var(--call-cyan); }
+.zmeet-minutes-tools [role=status]:empty { display: none; }
+.zmeet-minutes-tools details > span { display: block; }

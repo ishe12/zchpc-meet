@@ -1,0 +1,21 @@
+[Unit]
+Description=ZMeet Shona speech
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/zmeet-sn
+ExecStart=/opt/zmeet-sn/env/bin/python /opt/zmeet-sn/shona.py
+DynamicUser=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+Environment=HOME=/tmp NUMBA_CACHE_DIR=/tmp/sn-numba OMP_NUM_THREADS=2 HF_HUB_OFFLINE=1 TORCH_FORCE_WEIGHTS_ONLY_LOAD=1
+CPUQuota=250%
+Nice=10
+MemoryMax=7G
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=multi-user.target
