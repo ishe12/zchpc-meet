@@ -148,9 +148,12 @@ import { capture, summary } from './minutes.js';
         const rows = [...session.remarks.values()].sort((a, b) => a.timestamp - b.timestamp);
         panel.highlights.hidden = !session.finalCount;
         panel.points.textContent = summary(rows.filter(r => !r.interim));
-        for (const row of rows) {
+        // Limit mounted DOM nodes in long calls. Search and downloads still cover all remarks.
+        const matches = term ? rows.filter(row => (row.text + ' ' + row.speaker + ' '
+            + elapsedLabel(session.started, row.timestamp)).toLocaleLowerCase().includes(term)) : rows;
+        if (matches.length > 200) elements.append(node('li', '', 'Showing the latest 200. Download for the full transcript.'));
+        for (const row of matches.slice(-200)) {
             const timeLabel = elapsedLabel(session.started, row.timestamp);
-            if (term && !(row.text + ' ' + row.speaker + ' ' + timeLabel).toLocaleLowerCase().includes(term)) continue;
             const item = node('li', row.interim ? 'zmeet-minutes-interim' : '');
             const time = node('time', '', timeLabel);
             time.dateTime = new Date(row.timestamp).toISOString();

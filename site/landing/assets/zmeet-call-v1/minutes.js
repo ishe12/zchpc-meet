@@ -15,6 +15,7 @@ export function summary(rows) {
 }
 
 export function capture(room, events, onText, status) {
+    if (!window.AudioWorkletNode || !window.isSecureContext) throw new Error('AudioWorklet required');
     const context = new AudioContext({ sampleRate: 16000 });
     const socket = new WebSocket('wss://' + location.host + '/zmeet-asr');
     const sources = new Map();
@@ -52,7 +53,10 @@ export function capture(room, events, onText, status) {
         listeners.forEach(remove => remove());
         sources.forEach(source => source.disconnect());
         sources.clear();
-        if (announced) room.sendTextMessage('Meeting transcription stopped.');
+        if (announced && room.isJoined?.()) {
+            try { room.sendTextMessage('Meeting transcription stopped.'); }
+            catch { /* The conference may have disconnected. */ }
+        }
         if (processor && socket.readyState === WebSocket.OPEN) {
             processor.port.postMessage('flush');
             timer = setTimeout(() => socket.close(), 5000);
@@ -91,6 +95,9 @@ export function capture(room, events, onText, status) {
         room.sendTextMessage('Meeting transcription started with consent. Audio is processed by ZCHPC.');
         announced = true;
         sync();
-    }).catch(stop);
+    }).catch(error => {
+        console.warn('Cannot start meeting audio processing', error.name);
+        stop();
+    });
     return stop;
 }
