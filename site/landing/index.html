@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" class="dark scroll-smooth js-ready lenis" style="scroll-behavior: smooth;"><head>
+<!DOCTYPE html><html lang="en" class="scroll-smooth js-ready lenis" style="scroll-behavior: smooth;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
@@ -14,6 +14,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="/landing/assets/zmeet-v2/landing.css">
+  <link rel="stylesheet" href="/landing/assets/zmeet-v2/join-card-v1.css">
+  <link rel="stylesheet" href="/landing/assets/zmeet-v2/mobile-hero.css">
+  <link rel="stylesheet" href="/landing/assets/zmeet-v2/account-card-v1.css">
+  <link rel="stylesheet" href="/landing/assets/theme.css">
+  <script src="/landing/assets/theme.js"></script>
   <script src="/landing/assets/zmeet-v2/ready.js"></script>
 </head>
 <body class="bg-canvas text-on-surface font-body antialiased selection:bg-primary-bright/30 selection:text-on-surface overflow-x-hidden">
@@ -71,6 +76,7 @@
           </button>
         </div>
 
+        <zmeet-theme></zmeet-theme>
         <!-- Mobile Menu Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-panel" class="min-[1180px]:hidden inline-flex items-center justify-center w-11 h-11 shrink-0 rounded bg-surface-raised border border-outline text-on-surface hover:border-primary-bright/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-bright">
           <span class="material-symbols-outlined text-[22px]" id="mobile-menu-icon" aria-hidden="true">menu</span>
@@ -108,10 +114,10 @@
         <div data-horizon-arc aria-hidden="true" class="horizon-arc absolute left-1/2 lg:left-[67%] -translate-x-1/2 -bottom-[250px] sm:-bottom-[270px] w-[520px] sm:w-[640px] h-[520px] sm:h-[640px] pointer-events-none" style="translate: none; rotate: none; scale: none; transform: translate(-50%, 0%) translate3d(0px, -18.3439px, 0px);"></div>
 
         <div id="hero-parallax-wrap" class="relative z-10 max-w-[1280px] mx-auto px-gutter-lg md:px-gutter-xl lg:px-12 transition-transform duration-150 ease-out" style="transform: translate3d(0px, 0px, 0px) scale(1);">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-10 items-center">
+          <div class="hero-grid grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-10 items-center">
 
             <!-- Left Column: Editorial Headline & Inline Room Bar (~42%) -->
-            <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+            <div class="hero-meeting-controls lg:col-span-5 flex flex-col items-start gap-gutter-lg">
               <h1 class="font-headline text-display-lg-mobile md:text-headline-lg xl:text-display-lg text-on-surface text-balance">
                 <span class="block anim-line-1">Meet better.</span>
                 <span class="block anim-line-2 hero-gradient-text">from anywhere.</span>
@@ -121,50 +127,29 @@
                 Start or join a video meeting in your browser, powered by ZCHPC.
               </p>
 
-              <!-- Inline Room Name & Start Meeting Bar -->
-              <form id="hero-room-form" novalidate class="glass-panel w-full max-w-[540px] flex flex-col gap-2.5 p-3.5 sm:pl-5 rounded-xl border border-primary-bright/45 bg-surface-raised/90 shadow-[0_0_32px_rgba(56,189,248,0.16),inset_0_1px_0_rgba(56,189,248,0.28)] hover:border-primary-bright/70 focus-within:border-primary-bright focus-within:shadow-[0_0_36px_rgba(56,189,248,0.28)] transition-all duration-state-change">
-                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                  <div class="flex-1 min-w-0 px-2 sm:px-0 py-1.5">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                      <label for="hero-room-input" class="block font-label text-label-lg text-on-surface leading-tight whitespace-nowrap">Room code or meeting link</label>
-
-                    </div>
-                    <input id="hero-room-input" name="room" type="text" maxlength="256" required autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="join-feedback" placeholder="Code or link" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-on-surface placeholder:text-on-surface-muted/90 focus:ring-0 focus:outline-none">
+              <form id="hero-room-form" class="join-card" novalidate>
+                <label for="hero-room-input" class="join-card-label">Room code or meeting link</label>
+                <div class="join-card-row">
+                  <div class="join-card-field">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                      <path d="M6 10h1m3 0h1m3 0h1m3 0h1M7 14h10"></path>
+                    </svg>
+                    <input id="hero-room-input" name="room" type="text" maxlength="256" required autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="join-feedback" placeholder="e.g. zmeet-team or paste link">
+                    <button id="join-paste-btn" type="button">Paste</button>
                   </div>
-                  <button id="join-meeting-btn" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="symbiote-cta group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 xl:mr-3 rounded-full text-on-surface font-label text-label-lg shrink-0 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised">
-                    <span class="relative z-10 inline-flex items-center justify-center gap-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
-                      <span data-design-text-token="label-lg" class="text-white tracking-wide">Join meeting</span>
-                      <span class="material-symbols-outlined text-[19px] text-primary-bright transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-                    </span>
-                    <!-- Organic liquid-metal symbiote tendrils & droplets extending toward the right (CSS fallback) -->
-                    <svg id="symbiote-static-svg" aria-hidden="true" viewBox="0 0 46 56" class="pointer-events-none absolute -right-7 top-1/2 -translate-y-1/2 w-10 h-14 overflow-visible">
-                      <defs>
-                        <linearGradient id="symbiote-tendril-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#05070c"></stop>
-                          <stop offset="65%" stop-color="#020306"></stop>
-                          <stop offset="100%" stop-color="#0d2a40"></stop>
-                        </linearGradient>
-                      </defs>
-                      <!-- Upper sweeping liquid tendril -->
-                      <path d="M2,17 C11,16 17,12 24,14 C27,15 26,18 22,18 C15,18 9,20 2,22 Z" fill="url(#symbiote-tendril-fill)" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1"></path>
-                      <!-- Central organic symbiote tongue -->
-                      <path d="M0,24 C10,24 18,22 28,25 C31,26 30,30 26,30 C17,30 10,32 0,33 Z" fill="url(#symbiote-tendril-fill)" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.1"></path>
-                      <!-- Lower curving tendril -->
-                      <path d="M2,35 C9,36 14,41 21,40 C24,39 23,36 19,36 C13,36 8,33 2,32 Z" fill="url(#symbiote-tendril-fill)" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="0.9"></path>
-                      <!-- Detached floating liquid droplets with specular white/cyan glints -->
-                      <g class="symbiote-droplet">
-                        <ellipse cx="36" cy="26" rx="3.4" ry="2.2" fill="#030508" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.88"></ellipse>
-                        <circle cx="35" cy="25.2" r="0.8" fill="#ffffff" fill-opacity="0.9"></circle>
-                        <circle cx="32" cy="14.5" r="2.1" fill="#030508" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.8"></circle>
-                        <circle cx="31.4" cy="13.8" r="0.6" fill="#e0f2fe" fill-opacity="0.9"></circle>
-                        <circle cx="28" cy="40.5" r="1.7" fill="#030508" stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.75"></circle>
-                        <circle cx="42.5" cy="27.5" r="1.2" fill="#38BDF8" fill-opacity="0.85"></circle>
-                      </g>
+                  <button id="join-meeting-btn" type="submit">
+                    <span class="join-card-idle">Join meeting</span>
+                    <span class="join-card-opening">Opening…</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M4 12h15m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
                   </button>
                 </div>
-                <p id="join-feedback" class="text-body-sm text-error px-2" role="alert" hidden></p>
+                <p id="join-feedback" role="alert" hidden></p>
+                <p id="join-paste-status" role="status"></p>
               </form>
+
               <button id="hero-start-meeting" type="button" data-open-modal="start" class="min-[1180px]:hidden inline-flex min-h-11 w-full max-w-[540px] items-center justify-center gap-2 rounded-full border border-primary-bright/60 bg-surface-raised px-5 py-2.5 font-label text-on-surface hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-primary-bright"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>Start a meeting</button>
 
               <p class="anim-actions font-body text-body-sm text-on-surface-muted flex flex-wrap items-center gap-gutter-sm">
@@ -203,12 +188,12 @@
                 </div>
 
                 <!-- Live Cycling Global Connection Pill -->
-                <div class="glass-panel relative z-20 -mt-6 inline-flex flex-wrap items-center justify-center gap-gutter-md px-4 py-2.5 rounded-full border">
+                <div class="hero-route-pill glass-panel relative z-20 -mt-6 inline-flex flex-wrap items-center justify-center gap-gutter-md px-4 py-2.5 rounded-full border">
                   <span class="inline-flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-success live-dot-pulse shrink-0" aria-hidden="true"></span>
-                    <span class="font-label text-label-sm text-on-surface">Connection demo</span>
+                    <span class="hero-route-label-desktop font-label text-label-sm text-on-surface">Connection demo</span><span class="hero-route-label-mobile font-label text-label-sm text-on-surface">Demo</span>
                   </span>
-                  <span class="h-3.5 w-px bg-outline" aria-hidden="true"></span>
+                  <span class="hero-route-divider h-3.5 w-px bg-outline" aria-hidden="true"></span>
                   <span id="globe-panel-route" class="font-mono text-mono-sm text-secondary">London, UK ↔ New York, US</span>
                   <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">Illustrative routes</span>
                 </div>
@@ -641,6 +626,31 @@
 
   </div>
 
+<dialog id="zmeet-account" aria-labelledby="zmeet-account-title" aria-describedby="zmeet-account-description" class="zmeet-account">
+    <button type="button" id="zmeet-account-close" class="zmeet-account-close" aria-label="Close account card">&times;</button>
+    <header class="zmeet-account-heading">
+      <img src="/landing/favicon.png" alt="" width="40" height="40">
+      <h2 id="zmeet-account-title">Create your ZMeet account</h2>
+      <p id="zmeet-account-description">Create an account to start your meeting.</p>
+    </header>
+    <form id="zmeet-account-form" class="zmeet-account-form" method="post">
+      <div class="zmeet-account-field">
+        <label for="zmeet-account-email">Email</label>
+        <input id="zmeet-account-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" maxlength="254" required>
+      </div>
+      <div id="zmeet-account-password-field" class="zmeet-account-field">
+        <label for="zmeet-account-password">Password</label>
+        <input id="zmeet-account-password" name="password" type="password" autocomplete="new-password" placeholder="At least 15 characters" minlength="15" maxlength="128" required>
+      </div>
+      <p id="zmeet-account-feedback" class="zmeet-account-feedback" role="status" hidden></p>
+      <button id="zmeet-account-submit" type="submit" class="zmeet-account-submit">Create account</button>
+    </form>
+    <p class="zmeet-account-switch">
+      <span id="zmeet-account-switch-description">Already have an account?</span>
+      <button id="zmeet-account-switch" type="button">Sign in</button>
+    </p>
+  </dialog>
+
   <dialog id="zmeet-modal" aria-labelledby="modal-title" aria-describedby="modal-subtitle" class="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-2xl border border-outline bg-surface p-6 text-on-surface shadow-2xl">
     <button id="modal-close-btn" type="button" aria-label="Close dialog" class="absolute right-3 top-3 h-11 w-11 rounded-full border border-outline focus-visible:ring-2 focus-visible:ring-primary-bright">×</button>
     <h2 id="modal-title" class="pr-12 font-headline text-title-lg font-bold">Start a meeting</h2>
@@ -650,18 +660,13 @@
       <input id="modal-room" name="room" type="text" maxlength="80" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="modal-feedback" class="min-h-11 rounded-lg border border-outline bg-canvas text-on-surface">
       <p id="modal-feedback" class="text-body-sm text-error" role="alert" hidden></p>
       <button id="modal-submit-btn" type="submit" class="min-h-11 rounded-full bg-primary-bright px-5 font-label font-bold text-on-primary-bright focus-visible:ring-2 focus-visible:ring-secondary">Continue to meeting</button>
+      <button id="zmeet-account-signout" type="button" class="min-h-11 text-on-surface-muted underline hover:text-on-surface" hidden>Sign out</button>
     </form>
   </dialog>
 
-  <script src="/landing/assets/zmeet-v2/meetings.js" defer></script>
-  <script src="/landing/assets/zmeet-v2/landing.js" defer></script>
+  <script src="/landing/assets/zmeet-v2/meetings.js?v=join-card-v1" defer></script>
+  <script src="/landing/assets/zmeet-v2/accounts-v1.js" defer></script>
+  <script src="/landing/assets/zmeet-v2/landing.js?v=join-card-v1" defer></script>
 
 
-  <!-- Live WebGL2 Venom Liquid-Metal Simulation Overlays (attached to #join-meeting-btn) -->
-  <canvas id="venom-liquid" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;" width="1" height="1"></canvas>
-  <canvas id="venom-threads" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26;" width="1" height="1"></canvas>
-  <span id="venom-btn-label" aria-hidden="true" style="position: fixed; top: 0px; left: 0px; pointer-events: none; z-index: 27; display: inline-flex; transform: translate3d(404px, 553.7px, 0px) translate(-50%, -50%);" class="inline-flex items-center justify-center gap-2 font-label text-label-lg text-white tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] whitespace-nowrap">
-    <span>Join meeting</span>
-    <span class="material-symbols-outlined text-[19px] text-primary-bright" aria-hidden="true">arrow_forward</span>
-  </span>
 </body></html>

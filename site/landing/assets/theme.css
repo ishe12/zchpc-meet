@@ -1,0 +1,115 @@
+zmeet-theme {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    border-radius: 24px;
+    background: #172b42;
+    color: #f0fbff;
+    box-shadow: 0 0 0 1px #6095b3;
+}
+zmeet-theme button, .zmeet-call-tabs zmeet-theme button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    color: inherit;
+    background: transparent;
+    font: 650 13px/1.2 system-ui,sans-serif;
+    letter-spacing: normal;
+    white-space: nowrap;
+    border: 0;
+    padding: 0 10px;
+    border-radius: 24px;
+    cursor: pointer;
+}
+zmeet-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+zmeet-theme button:first-child, .zmeet-call-tabs zmeet-theme button:first-child { background: #83e4ff; color: #062b44; padding: 0 14px; }
+zmeet-theme button:last-child[aria-pressed=true] { color: #92eeff; background: #224361; box-shadow: inset 0 0 0 2px currentColor; }
+zmeet-theme button:hover { filter: brightness(1.1); }
+zmeet-theme button:focus-visible { outline: 3px solid #ef941d !important; outline-offset: 2px; }
+#site-nav { column-gap: 14px; }
+#site-nav ul { gap: clamp(12px,1.5vw,24px); }
+@media(max-width:1340px) { #site-nav > a span span:last-child { display:none; } }
+@media(max-width:1179px) { #site-nav zmeet-theme { margin-left:auto; } }
+@media(max-width:510px) {
+    #site-nav { gap: 6px; padding-inline: 8px; }
+    #site-nav > a span span:last-child, .zmeet-prep-brand span { display:none; }
+    #site-nav > a { gap: 4px; }
+    #site-nav > a img { width: 32px; }
+    #site-nav > a span span:first-child { font-size: 16px; }
+    zmeet-theme button:first-child { padding: 0 9px; font-size: 12px; }
+}
+@media(max-width:365px) { #site-nav > a > span { display:none; } }
+.zmeet-call-tabs zmeet-theme { margin-inline: auto; }
+html[data-zmeet-theme="light"] { color-scheme: light; }
+html[data-zmeet-theme="dark"] { color-scheme: dark; }
+[data-zmeet-theme="light"] zmeet-theme { background:#eef7ff; color:#124161; }
+[data-zmeet-theme="light"] zmeet-theme button:first-child { background:#073e69; color:white; }
+[data-zmeet-theme="light"] zmeet-theme button:last-child[aria-pressed=true] { background:#d6efff; color:#005783; }
+[data-zmeet-theme="light"] .premeeting-screen[data-zmeet-prep] {
+    --prep-bg:#f1f7fc; --prep-panel:white; --prep-line:#c2d5e4; --prep-ink:#102e49;
+    --prep-muted:#38526c; --prep-cyan:#84dfff;
+    color-scheme:light; background:linear-gradient(130deg,#e2f3ff,#f7faff);
+}
+[data-zmeet-theme="light"] .premeeting-screen[data-zmeet-prep] :is(#premeeting-name-input,.zmeet-prep-invite input,.zmeet-prep-preview-label) {background:white;color:#123450;}
+[data-zmeet-theme="light"] .zmeet-prep-invite { background:#eef7ff; border-color:#bdd1e0; }
+[data-zmeet-theme="light"] .zmeet-prep-actions button { background:#d5eaf9; }
+[data-zmeet-theme="light"] .zmeet-prep-actions button:hover { background:#b5dcf7; }
+[data-zmeet-theme="light"] .premeeting-screen[data-zmeet-prep] [data-prep-toolbar] {background:#20364c;}
+[data-zmeet-theme="light"] #layout_wrapper[data-zmeet-call] {
+    --call-bg:#f4f8fc; --call-panel:#fff; --call-line:#c4d5e5;
+    --call-text:#132d46; --call-muted:#405b73; --call-cyan:#006783;
+}
+[data-zmeet-theme="light"] .zmeet-minutes-tools button,
+[data-zmeet-theme="light"] .zmeet-call-tabs > button[aria-pressed=true] { background:#def2ff; }
+
+[data-zmeet-theme="light"] #videoconference_page[data-zmeet-call-stage] { background:#112337; }
+
+/* The demonstration stage and live video retain their original colours. */
+html[data-zmeet-theme="light"] body.bg-canvas { background:#f5faff; color:#102c49; }
+[data-zmeet-theme="light"] :is(#site-nav,#mobile-menu-panel,#zmeet-modal,.glass-card,.glass-panel,.join-card,#zmeet-account) {
+    background:#fff; border-color:#b8cee2; color:#102c49;
+    box-shadow:0 10px 32px -14px #174a762b;
+}
+[data-zmeet-theme="light"] :is(section,footer).bg-canvas { background-color:#f5faff; }
+[data-zmeet-theme="light"] :is(section,footer).bg-surface { background-color:#eaf3fb; }
+[data-zmeet-theme="light"] :is(.text-on-surface,.text-on-surface-muted,.text-primary-bright,.text-secondary,.text-success):not(:where(#video-zoom-card *,#globe-stage *)) { color:#173756; }
+[data-zmeet-theme="light"] .text-on-surface-muted:not(:where(#video-zoom-card *,#globe-stage *)) { color:#425e76; }
+[data-zmeet-theme="light"] .hero-gradient-text { background-image:linear-gradient(100deg,#006194,#006da1 60%,#1355af); }
+[data-zmeet-theme="light"] #mobile-menu-btn, [data-zmeet-theme="light"] #join-paste-btn { background:#e1f1ff; border-color:#a6c6dc; color:#134670; }
+[data-zmeet-theme="light"] .join-card-field, [data-zmeet-theme="light"] :is(#modal-room,.zmeet-account-field input) {
+    background:#f4f8fc; color:#124568; border-color:#9bbbd5; box-shadow:none;
+}
+[data-zmeet-theme="light"] :is(#hero-room-input,.join-card-label,.join-card p,#zmeet-account label,#zmeet-account p,#zmeet-account h2,#zmeet-account-switch,#zmeet-account-close) { color:#204769; }
+[data-zmeet-theme="light"] :is(#hero-room-input,input)::placeholder { color:#526c82; }
+[data-zmeet-theme="light"] #join-feedback, [data-zmeet-theme="light"] .text-error { color:#a11b31; }
+[data-zmeet-theme="light"] .join-card-field:focus-within { outline:2px solid #0a77ad; }
+[data-zmeet-theme="light"] :is(.border-outline,.border-outline-subtle) { border-color:#c2d6e6; }
+[data-zmeet-theme="light"] :is(.hover\:bg-surface,.hover\:bg-surface-raised):hover {background:#e3f0ff;}
+[data-zmeet-theme="light"] #zmeet-modal { color:#102c49; }
+[data-zmeet-theme="light"] #hero-start-meeting { background:#123b61; color:white; }
+[data-zmeet-theme="light"] #hero-start-meeting * { color:white; }
+[data-zmeet-theme="light"] #site-nav button[data-open-modal="signin"] { color:#103957; }
+[data-zmeet-theme="light"] #globe-stage { border-radius:50%; background:radial-gradient(ellipse,#1b4265 15%,#153254 59%,transparent 71%); }
+[data-zmeet-theme="light"] .ticker-wrap { background:#e6f3fb; }
+[data-zmeet-theme="light"] .horizon-arc { background: radial-gradient(circle, #f4fbff 44%, #d6ebff 55%, #acdef4 59%, transparent 70%); box-shadow:none; }
+[data-zmeet-theme="light"] #globe-stage [data-node-pin] { color:#103653; background:#f7fdff; }
+[data-zmeet-theme="light"] #globe-stage [data-node-pin] span { color:#103653; }
+[data-zmeet-theme="light"] #hero-start-meeting.text-on-surface { color:white; }
+[data-zmeet-theme="light"] #videoconference_page[data-zmeet-call-stage] .details-container .subject-info-container { color:#fff; }
+[data-zmeet-theme="light"] .zmeet-prep-invite .zmeet-prep-actions button { color:#143651; }
+[data-zmeet-theme="light"] #zmeet-account .zmeet-account-feedback[data-error] { color:#a11b31; }
+
+[data-zmeet-theme="light"] .premeeting-screen[data-zmeet-prep] :is([data-prep-setup] h1 *,[data-prep-room-name],[data-prep-room-name] *,[data-prep-status] *) { color:#173854 !important; }
+[data-zmeet-theme="light"] #sideToolbarContainer[data-zmeet-collaboration] :is(.chat-header,#chat-tab-panel,.chat-input-container) {background:#f3f8fc;color:#193853;color-scheme:light;}
+[data-zmeet-theme="light"] #sideToolbarContainer[data-zmeet-collaboration] :is(.chat-header *,#chat-input-messagebox,#select-chat-recipient,#select-chat-recipient *, .chatmessage .usermessage,.chatmessage .display-name) {color:#143453;}
+[data-zmeet-theme="light"] #sideToolbarContainer[data-zmeet-collaboration] :is(#chat-input-messagebox,#select-chat-recipient,.chatmessage) {background:#e0eef9; border-color:#b5cde1;}
+[data-zmeet-theme="light"] #sideToolbarContainer[data-zmeet-collaboration] :is(.chat-header,.chat-input-container) svg {fill:currentColor;}
+[data-zmeet-theme="light"] #chat-input-messagebox::placeholder { color:#455e74; }
+[data-zmeet-theme="light"] .premeeting-screen[data-zmeet-prep] [data-prep-setup] h1 { color:#143651 !important; }
+[data-zmeet-theme="light"] #zmeet-account .zmeet-account-feedback { background:#e3f4ff; }
+[data-zmeet-theme="light"] #zmeet-account .zmeet-account-feedback[data-error] { background:#fff3f2; }
+[data-zmeet-theme="dark"] #site-nav { background:#101c2ced; color:#fff; }

@@ -8,6 +8,8 @@
   const dialog = document.getElementById('zmeet-modal');
   const host = document.getElementById('zmeet-modal-form');
   const joinInput = document.getElementById('hero-room-input');
+  const pasteButton = document.getElementById('join-paste-btn');
+  const pasteStatus = document.getElementById('join-paste-status');
   const hostInput = document.getElementById('modal-room');
   const joinButton = document.getElementById('join-meeting-btn');
   const hostButton = document.getElementById('modal-submit-btn');
@@ -44,6 +46,34 @@
     button.setAttribute('aria-busy', 'true');
     window.location.assign('/' + encodeURIComponent(room));
   }
+
+  pasteButton?.addEventListener('click', async () => {
+    const originalValue = joinInput.value;
+    pasteStatus.textContent = '';
+    pasteButton.disabled = true;
+    try {
+      const text = (await navigator.clipboard.readText()).trim();
+      if (joinInput.value !== originalValue || joinButton.disabled) return;
+      if (text.length > joinInput.maxLength) {
+        pasteStatus.textContent = 'That clipboard text is too long. Copy the room code or meeting link.';
+        return;
+      }
+      if (!text) {
+        pasteStatus.textContent = 'Your clipboard is empty.';
+        return;
+      }
+      joinInput.value = text;
+      setFeedback(joinInput, joinFeedback);
+      pasteStatus.textContent = 'Pasted from clipboard.';
+    } catch {
+      pasteStatus.textContent = 'Clipboard access is unavailable. Paste directly into the field.';
+    } finally {
+      pasteButton.disabled = false;
+      if (!joinButton.disabled) joinInput.focus();
+    }
+  });
+
+  if (pasteStatus) joinInput.addEventListener('input', () => { pasteStatus.textContent = ''; });
 
   join.addEventListener('submit', event => {
     event.preventDefault();

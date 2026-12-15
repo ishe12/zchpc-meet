@@ -1,0 +1,66 @@
+@media (max-width: 639px) {
+    #platform {
+        padding-top: 102px;
+        padding-bottom: 24px;
+    }
+
+    .hero-grid {
+        gap: 14px;
+    }
+
+    .hero-meeting-controls {
+        gap: 15px;
+    }
+
+    #globe-stage {
+        width: min(100%, clamp(184px, 57vw, 230px));
+        transform: none !important;
+    }
+
+    #globe-aura {
+        width: min(100%, 250px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    #platform > .horizon-arc {
+        width: min(100%, 390px);
+        height: auto;
+        aspect-ratio: 1;
+        bottom: -145px;
+    }
+
+    #symbiote-static-svg,
+    .hero-route-pill > .hero-route-divider,
+    .hero-route-label-desktop {
+        display: none;
+    }
+
+    .hero-route-pill {
+        max-width: 100%;
+        margin-top: 6px;
+        padding: 6px 10px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px;
+        text-align: start;
+    }
+
+    .hero-route-pill > span:first-child { gap: 5px; }
+
+    .hero-route-pill #globe-panel-route {
+        font-size: 11px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-route-label-mobile {
+        display: inline;
+    }
+}
+
+@media (min-width: 640px) {
+    .hero-route-label-mobile {
+        display: none;
+    }
+}

@@ -174,7 +174,7 @@ import { capture, summary } from './minutes.js';
         actions.append(toggle, video);
         tools.append(language, actions, videoStatus, speech, highlights, label, query, save);
         minutes.append(message, tools, log);
-        controls.append(chatButton, minutesButton);
+        controls.append(chatButton, minutesButton, node('zmeet-theme'));
         header.after(controls);
         side.append(minutes);
         side.setAttribute('data-zmeet-collaboration', '');

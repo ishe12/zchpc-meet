@@ -318,7 +318,6 @@
 
       whenNear(document.getElementById('video-stage-preview'), () => features.classList.add('portraits-loaded'));
       const desktopMotion = window.matchMedia('(min-width: 1180px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-      const joinButton = document.getElementById('join-meeting-btn');
       whenNear(document.getElementById('zmeet-globe-hero'), () => {
         const load = () => import(new URL('globe.js', assetBase).href)
           .then(module => module.startGlobe(reducedMotion || !desktopMotion.matches || !window.IntersectionObserver))
@@ -327,9 +326,6 @@
         else setTimeout(load, 60);
       }, '0px');
       if (!reducedMotion && desktopMotion.matches) {
-        joinButton.addEventListener('pointerenter', () => {
-          if (desktopMotion.matches) loadScript('pointer.js').catch(() => {});
-        }, { once: true });
         const loadScroll = () => whenNear(features, () => {
           if (!desktopMotion.matches) return;
           loadScript('gsap.min.js').then(() => loadScript('ScrollTrigger.min.js')).then(setupScrollEffects).catch(() => {});

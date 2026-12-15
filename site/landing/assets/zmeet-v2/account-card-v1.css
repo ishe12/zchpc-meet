@@ -1,0 +1,146 @@
+
+.zmeet-account {
+    box-sizing: border-box;
+    position: fixed;
+    width: min(430px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: clamp(19px, 5vw, 30px);
+    overflow-y: auto;
+    border: 1px solid #395673;
+    border-radius: 22px;
+    color: #f3f7ff;
+    color-scheme: dark;
+    background: linear-gradient(145deg, #202f4b, #111c2d 55%, #101725);
+    box-shadow: inset 0 1px 0 #c1d9ff30, 0 22px 60px #020711bb;
+    font: 400 15px/1.45 'Instrument Sans', system-ui, sans-serif;
+}
+
+.zmeet-account::backdrop {
+    background: #020711bf;
+}
+
+.zmeet-account-heading {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-inline: 20px;
+}
+
+.zmeet-account-heading img {
+    border-radius: 8px;
+}
+
+.zmeet-account-heading h2 {
+    margin: 0;
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.zmeet-account-heading p,
+.zmeet-account-switch {
+    margin: 0;
+    color: #bbcade;
+    font-size: .9375rem;
+}
+
+.zmeet-account-close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #47617d;
+    border-radius: 50%;
+    color: #f3f7ff;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.zmeet-account-form,
+.zmeet-account-field {
+    display: grid;
+}
+
+.zmeet-account-form { gap: 14px; }
+.zmeet-account-field { gap: 6px; min-width: 0; }
+
+.zmeet-account-field label {
+    color: #e1eaff;
+    font-size: .875rem;
+    font-weight: 650;
+}
+
+.zmeet-account-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 12px;
+    border: 1px solid #49617d;
+    border-radius: 10px;
+    background: #0d1726;
+    color: #f3f7ff;
+    font: inherit;
+    font-size: 16px;
+}
+
+.zmeet-account-field input::placeholder { color: #a5b6ce; }
+
+.zmeet-account :is(button, input):focus-visible {
+    outline: 2px solid #7ce6fb;
+    outline-offset: 3px;
+}
+
+.zmeet-account-submit {
+    min-height: 46px;
+    border: 1px solid #64dff6;
+    border-radius: 100px;
+    padding: 8px 16px;
+    color: #071b2c;
+    background: linear-gradient(#8be7f6, #47c5f0);
+    font: inherit;
+    font-weight: 750;
+}
+
+.zmeet-account-submit:disabled { opacity: .65; cursor: progress; }
+.zmeet-account-submit:hover:enabled { background: #a0eafa; }
+
+.zmeet-account-feedback {
+    padding: 8px 11px;
+    border: 1px solid #5e7598;
+    border-radius: 8px;
+    background: #192d45;
+    color: #eef5ff;
+}
+
+.zmeet-account-feedback[data-error] {
+    border-color: #b86a72;
+    background: #46232f;
+    color: #ffdce2;
+}
+
+.zmeet-account-switch {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.zmeet-account-switch button {
+    min-height: 44px;
+    padding: 4px 7px;
+    color: #a5ecfb;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .zmeet-account[open] { animation: zmeet-account-enter 180ms ease-out; }
+    .zmeet-account-submit:active:enabled { transform: scale(.985); }
+}
+
+@keyframes zmeet-account-enter {
+    from { opacity: .65; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

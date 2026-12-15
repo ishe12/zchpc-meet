@@ -6,7 +6,7 @@
   "scripts": {
     "build": "npm run build:styles && node deploy/copy-vendor.mjs",
     "build:styles": "tailwindcss --config tailwind.config.cjs --input utilities.css --output site/landing/assets/zmeet-v2/utilities.css --minify",
-    "check": "node --check site/landing/assets/zmeet-v2/landing.js && node --check site/landing/assets/zmeet-v2/meetings.js && node --check site/landing/assets/zmeet-prejoin-v1/prejoin.js && node --check site/landing/assets/zmeet-call-v1/call.js && node --check services/meeting-history/server.mjs && node --check site/landing/assets/zmeet-v2/globe.js && node --check site/landing/assets/zmeet-call-v1/minutes.js && node --check site/landing/assets/zmeet-call-v1/pcm.js && node --test services/asr/minutes.test.mjs && node --check site/landing/assets/zmeet-call-v1/recording.js && node --test services/asr/recording.test.mjs",
+    "check": "node --check site/landing/assets/zmeet-v2/landing.js && node --check site/landing/assets/zmeet-v2/meetings.js && node --check site/landing/assets/zmeet-prejoin-v1/prejoin.js && node --check site/landing/assets/zmeet-call-v1/call.js && node --check services/meeting-history/server.mjs && node --check site/landing/assets/zmeet-v2/globe.js && node --check site/landing/assets/zmeet-call-v1/minutes.js && node --check site/landing/assets/zmeet-call-v1/pcm.js && node --test services/asr/minutes.test.mjs && node --check site/landing/assets/zmeet-call-v1/recording.js && node --test services/asr/recording.test.mjs && node --test services/theme.test.mjs",
     "preview": "node deploy/preview.mjs"
   },
   "dependencies": {

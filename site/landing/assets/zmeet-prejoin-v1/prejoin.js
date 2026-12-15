@@ -20,7 +20,7 @@
         mark.alt = '';
         mark.width = mark.height = 36;
         brand.append(mark, document.createTextNode('ZMeet'), element('span', '', 'by ZCHPC'));
-        header.append(brand);
+        header.append(brand, element('zmeet-theme'));
         return header;
     }
 
