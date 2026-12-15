@@ -2,7 +2,7 @@
 
 ZMeet is the Zimbabwe Centre for High Performance Computing’s browser-based meeting site. It layers a branded landing page, room preparation, and an in-call collaboration interface over Jitsi Meet.
 
-[System guide with screenshots](docs/system-guide.html) · [Open the live site](https://meet.zchpc.ac.zw/)
+[System guide with screenshots (PDF)](docs/ZMeet-System-Guide.pdf) · [HTML source](docs/system-guide.html) · [Open the live site](https://meet.zchpc.ac.zw/)
 
 ![ZMeet landing page on desktop](docs/zmeet-landing.png)
 
