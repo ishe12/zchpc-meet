@@ -11,6 +11,12 @@ Start with a working Ubuntu 24.04 Jitsi Meet installation. The production baseli
 
 The archived `welcomePageAdditionalContent.html` and built Jitsi stylesheet are included to match the VM’s custom web files. Apply these only to the matching web package version.
 
+## VoxMeet accounts and contact inbox
+
+Install `services/accounts/server.py` and `services/accounts/contact_inbox.py` under `/opt/zmeet-accounts/`. Install the systemd unit and include the account Nginx snippet in the HTTPS server for `meet.hpc.ac.zw`. Set `ZMEET_ACCOUNT_ORIGIN` to the exact public origin for other deployments. Check the proxy configuration and confirm the service binds to loopback before enabling it.
+
+The service keeps account data and contact submissions in its private SQLite state directory. VM administrators can read the inbox with `sudo /usr/bin/python3 /opt/zmeet-accounts/contact_inbox.py --limit 25`.
+
 ## Legacy room history
 
 Start the optional service from `services/meeting-history/` with `npm start`. Set `HOST` and `PORT` as needed. Keep the service bound to loopback. Review and protect access to the historical data before exposing its routes. The current landing screen does not require this service to start or join meetings.

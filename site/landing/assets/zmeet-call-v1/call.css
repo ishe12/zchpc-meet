@@ -167,3 +167,111 @@
 .zmeet-minutes-tools a { color: var(--call-cyan); }
 .zmeet-minutes-tools [role=status]:empty { display: none; }
 .zmeet-minutes-tools details > span { display: block; }
+
+/* VoxMeet's floating dock and live stage use Jitsi's native media surfaces. */
+#layout_wrapper[data-zmeet-call] {
+    --call-bg: #08090d;
+    --call-panel: #10131a;
+    --call-line: #262d36;
+    --call-text: #f7f8fb;
+    --call-muted: #a8b3c4;
+    --call-cyan: #79e0ff;
+}
+#videoconference_page[data-zmeet-call-stage] {
+    background: radial-gradient(ellipse at 22% 18%, #132831, transparent 56%), #08090d;
+}
+.vox-room-header {
+    position: absolute;
+    z-index: 260;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid #262d36;
+    background: #08090df5;
+    color: var(--call-text);
+}
+.vox-room-title {
+    min-width: 0;
+    max-width: 45ch;
+    margin: 0;
+    overflow: hidden;
+    font: 650 15px/1.4 system-ui, sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vox-room-title::before {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #79e0ff;
+    content: '';
+}
+.vox-room-count {
+    color: var(--call-muted);
+    white-space: nowrap;
+    font: 500 12px/1.4 system-ui, sans-serif;
+}
+.vox-room-actions { position: relative; display: flex; flex: none; gap: 8px; margin-left: auto; }
+.vox-room-actions button {
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid #262d36;
+    border-radius: 999px;
+    font: 650 12px/1 system-ui, sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.vox-room-copy { background: #191e29; color: #f7f8fb; }
+.vox-room-leave { background: #ff8b6a; color: #190d08; }
+.vox-room-actions button:focus-visible { outline: 2px solid #79e0ff; outline-offset: 2px; }
+.vox-room-feedback {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    min-width: max-content;
+    max-width: min(72vw, 360px);
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #10131a;
+    color: #f7f8fb;
+    font: 500 12px/1.4 system-ui, sans-serif;
+}
+.vox-room-feedback:empty { display: none; }
+.vox-room-link { width: min(58vw, 300px); color: #f7f8fb; background: #10131a; }
+#videoconference_page[data-zmeet-call-stage] .details-container { margin-top: 56px; }
+#videoconference_page[data-zmeet-call-stage] .details-container .subject { display: none; }
+#videoconference_page[data-zmeet-call-stage] > #new-toolbox .toolbox-content-items {
+    gap: 4px;
+    padding: 4px 8px;
+    border: 1px solid #262d36;
+    border-radius: 999px;
+    background: #13171fee;
+    box-shadow: 0 12px 32px #0007;
+    backdrop-filter: blur(16px);
+}
+#videoconference_page[data-zmeet-call-stage] #largeVideoWrapper { border-radius: 12px; overflow: hidden; }
+#layout_wrapper[data-zmeet-call] > #sideToolbarContainer { border-radius: 12px 0 0 12px; }
+@media (prefers-reduced-motion: no-preference) {
+    #layout_wrapper[data-zmeet-call] > #sideToolbarContainer { animation: vox-room-drawer-in 220ms ease-out both; }
+}
+@keyframes vox-room-drawer-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+    .vox-room-header { gap: 7px; padding-inline: 9px; }
+    .vox-room-actions { gap: 5px; }
+    .vox-room-actions button { min-height: 44px; padding-inline: 9px; }
+    .vox-room-count { display: none; }
+    #videoconference_page[data-zmeet-call-stage] > #new-toolbox .toolbox-content-items { padding-inline: 4px; gap: 1px; }
+}
+@media (max-width: 580px) {
+    #layout_wrapper[data-zmeet-call] > #sideToolbarContainer {
+        top: 56px;
+        height: calc(100dvh - 56px);
+    }
+}

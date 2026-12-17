@@ -1,22 +1,23 @@
-# ZCHPC Meet
+# VoxMeet by ZCHPC
 
-ZMeet is the Zimbabwe Centre for High Performance Computing’s browser-based meeting site. It layers a branded landing page, room preparation, and an in-call collaboration interface over Jitsi Meet.
+VoxMeet is the Zimbabwe Centre for High Performance Computing’s browser-based meeting site. It combines a WebGL landing page, account-backed room creation, and native Jitsi meetings with a branded lobby and meeting room.
 
-[System guide with screenshots (PDF)](docs/ZMeet-System-Guide.pdf) · [HTML source](docs/system-guide.html) · [Open the live site](https://meet.zchpc.ac.zw/)
+[Open the live site](https://meet.hpc.ac.zw/) · [System guide for the earlier interface (PDF)](docs/ZMeet-System-Guide.pdf) · [HTML source](docs/system-guide.html)
 
-![ZMeet landing page on desktop](docs/zmeet-landing.png)
+![VoxMeet landing page on desktop](docs/screens/voxmeet-landing.png)
 
-Open docs/system-guide.html in a browser with the screens folder alongside it. The guide covers joining, hosting, theme preferences, minutes, recording, deployment and support. The monitor button restores automatic device appearance. The landing account client requires the separate ZMeet account service on the host.
+The system guide covers deployment, theme preferences, minutes, recording, and support. Screenshots in the guide show the previous interface.
 
 ## What works today
 
-- Create a Jitsi room or join with a room name or link.
+- Sign in to create a Jitsi room. Guests can join with a room name or link.
 - Preview and configure camera, microphone, speakers, and background before joining.
 - Chat through Jitsi’s native room chat on desktop and mobile browsers.
 - Open the Meeting Minutes panel, where confirmed transcript entries can be searched and exported when a trusted transcriber supplies them.
-- Run the self-hosted English speech recognizer on the VM. It accepts PCM over a loopback WebSocket and has passed a synthetic-audio test.
+- Submit a contact message to the private staff inbox.
+- Use the self-hosted English and Shona speech tools when the gateway is configured.
 
-Jitsi’s live-audio gateway and the host-owned transcript archive are pending. The app does not start transcribing calls by default. The legacy room-history service is independent of transcripts.
+Transcription and recording require an explicit start from the meeting controls. The legacy room-history service is independent of transcripts.
 
 ## Source map
 
@@ -26,6 +27,7 @@ Jitsi’s live-audio gateway and the host-owned transcript archive are pending. 
 | `site/landing/assets/zmeet-prejoin-v1/` | Branding around Jitsi’s native pre-join controls |
 | `site/landing/assets/zmeet-call-v1/` | Call layout, chat presentation, and the transcript panel |
 | `site/jitsi/` | Public web overlays for the packaged Jitsi frontend |
+| `services/accounts/` | Account sessions, room creation and the private contact inbox |
 | `services/asr/` | Loopback Vosk recognizer, smoke test, and systemd unit |
 | `services/meeting-history/` | Legacy Node room-history service source |
 | `upstream/jitsi-meet/` | Official Jitsi source pinned to the matching release |
@@ -45,9 +47,9 @@ npm run build
 npm run preview
 ```
 
-Open [the local preview](http://127.0.0.1:4173/landing/). The static preview serves the landing page. Room links, media, and chat require a running Jitsi deployment. Review the [deployment guide](deploy/README.md) for the full setup.
+Open [the local preview](http://127.0.0.1:4173/landing/). Account, contact and room actions require the corresponding services on a deployed server. [Deployment guide](deploy/README.md)
 
-The build generates Tailwind CSS and copies the exact pinned GSAP browser scripts from the npm package. The browser loads those scripts only when the desktop effects need them. The landing page also uses Google Fonts.
+The build generates Tailwind CSS for the landing page and prepares the pinned GSAP files used by the previous landing design. The current landing page renders its globe with WebGL and uses Google Fonts.
 
 ## Contributing
 
@@ -57,7 +59,7 @@ Merging changes on GitHub does not deploy them. Operators deploy an approved com
 
 ## Licensing
 
-The Jitsi submodule retains its upstream Apache 2.0 license and notices. The ZMeet project code in this repository is distributed under [Apache 2.0](LICENSE). Third-party packages retain their own terms, including [GSAP](https://gsap.com/standard-license/). ZCHPC names and marks identify the project and remain subject to their applicable trademark rights.
+The Jitsi submodule retains its upstream Apache 2.0 license and notices. The project code is distributed under [Apache 2.0](LICENSE). Third-party assets retain their own terms. [GSAP license](https://gsap.com/standard-license/) · [Lucide license](site/landing/assets/voxmeet-story-v1/LUCIDE-LICENSE.txt)
 
 ## Local recording and Shona
 

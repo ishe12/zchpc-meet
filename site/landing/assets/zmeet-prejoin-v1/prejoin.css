@@ -288,3 +288,142 @@
   .premeeting-screen[data-zmeet-prep] #premeeting-name-input { min-width: 0; font-size: 16px; }
   .premeeting-screen[data-zmeet-prep] #preview { min-height: 120px; max-height: 38dvh; }
 }
+
+/* VoxMeet lobby, with the native Jitsi preview and device controls. */
+.premeeting-screen[data-zmeet-prep] {
+    --prep-bg: #08090d;
+    --prep-panel: #10131a;
+    --prep-line: #262d36;
+    --prep-ink: #f7f8fb;
+    --prep-muted: #a8b3c4;
+    --prep-cyan: #79e0ff;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    grid-template-areas: 'header header' 'preview setup' 'preview tools' 'preview status';
+    grid-template-rows: auto auto auto auto;
+    align-content: center;
+    column-gap: clamp(16px, 2.5vw, 32px);
+    row-gap: 9px;
+    padding: clamp(12px, 2vw, 28px) max(clamp(16px, 3vw, 40px), calc((100% - 1280px) / 2));
+    background: var(--prep-bg);
+}
+.premeeting-screen[data-zmeet-prep] .zmeet-prep-header {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+}
+.vox-lobby-heading {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 14px;
+}
+.vox-lobby-room {
+    min-width: 0;
+    max-width: 36ch;
+    padding-left: 14px;
+    border-left: 1px solid var(--prep-line);
+    overflow: hidden;
+    color: var(--prep-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.premeeting-screen[data-zmeet-prep] .zmeet-prep-brand { min-height: 44px; text-decoration: none; }
+.premeeting-screen[data-zmeet-prep] .zmeet-prep-brand img { width: 28px; height: 28px; object-fit: contain; }
+.premeeting-screen[data-zmeet-prep] .zmeet-prep-invite {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.zmeet-prep-invite:not(.vox-show-invite) :is(.zmeet-prep-link-label, input) { display: none; }
+.zmeet-prep-invite .zmeet-prep-feedback { font-size: 12px; color: var(--prep-muted); }
+.zmeet-prep-feedback:empty { display: none; }
+.premeeting-screen[data-zmeet-prep] .zmeet-prep-actions :is(button, a) {
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border-color: var(--prep-line);
+    color: var(--prep-cyan);
+    background: #191e29;
+    font-size: 12px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.zmeet-prep-actions .vox-lobby-leave {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.premeeting-screen[data-zmeet-prep] #preview {
+    align-self: center;
+    border-radius: 12px;
+    background: radial-gradient(circle at 30% 25%, #193645, #10131a 70%);
+}
+.premeeting-screen[data-zmeet-prep] .zmeet-prep-preview-label { inset: auto auto 14px 14px; }
+.premeeting-screen[data-zmeet-prep] [data-prep-setup] {
+    border-radius: 16px;
+    padding: clamp(16px, 2vw, 24px);
+}
+.premeeting-screen[data-zmeet-prep] [data-prep-setup] h1 { font-size: clamp(22px, 2.4vw, 32px); }
+.premeeting-screen[data-zmeet-prep] [data-prep-toolbar] { padding: 0 5px; }
+.premeeting-screen[data-zmeet-prep] [data-testid="prejoin.joinMeeting"] { border-radius: 999px; }
+.vox-join-without-camera {
+    display: block;
+    min-height: 44px;
+    width: 100%;
+    margin-top: 5px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--prep-muted);
+    font: inherit;
+    cursor: pointer;
+}
+.vox-join-without-camera:hover { color: var(--prep-cyan); }
+.vox-lobby-speaker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--prep-muted);
+    font-size: 12px;
+}
+.vox-lobby-speaker button {
+    min-height: 44px;
+    padding: 0 11px;
+    border: 1px solid var(--prep-line);
+    border-radius: 6px;
+    background: #191e29;
+    color: var(--prep-ink);
+    font: inherit;
+    cursor: pointer;
+}
+.vox-lobby-speaker button:disabled { opacity: .65; cursor: wait; }
+.lobby-screen .lobby-screen-content {
+    box-sizing: border-box;
+    max-width: min(480px, 100%);
+    padding: clamp(16px, 4vw, 32px);
+    border: 1px solid #262d36;
+    border-radius: 16px;
+    background: #10131a;
+    color: #f7f8fb;
+}
+.lobby-screen .lobby-screen-content .joining-message { color: #a8b3c4; }
+.lobby-screen .lobby-screen-content .lobby-button-margin { min-height: 44px; border-radius: 999px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .premeeting-screen[data-zmeet-prep] #preview { animation: vox-lobby-preview-in 320ms ease-out both; }
+    .premeeting-screen[data-zmeet-prep] [data-prep-setup] { animation: vox-lobby-panel-in 320ms ease-out both; }
+}
+@keyframes vox-lobby-preview-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes vox-lobby-panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 850px), (max-height: 590px) {
+    .premeeting-screen[data-zmeet-prep] { align-content: start; }
+}
+@media (max-width: 760px) {
+    .premeeting-screen[data-zmeet-prep] #preview { max-height: min(32svh, 260px); }
+    .premeeting-screen[data-zmeet-prep] .zmeet-prep-header { gap: 5px 12px; margin-bottom: 0; }
+    .vox-lobby-heading { gap: 8px; }
+    .vox-lobby-room { max-width: 23ch; padding-left: 8px; }
+    .premeeting-screen[data-zmeet-prep] .zmeet-prep-actions { gap: 5px; }
+    .premeeting-screen[data-zmeet-prep] .zmeet-prep-actions :is(button, a) { padding-inline: 10px; }
+}

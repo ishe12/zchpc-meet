@@ -3,17 +3,18 @@
   const allowedRoom = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
   const reserved = new Set(['api', '_api', 'landing', 'landing-api', 'http-bind', 'xmpp-websocket',
     'colibri-ws', 'libs', 'css', 'sounds', 'fonts', 'images', 'static', 'lang', 'oauth', 'health']);
-  const productionOrigin = 'https://meet.zchpc.ac.zw';
-  const join = document.getElementById('hero-room-form');
+  const productionOrigin = 'https://meet.hpc.ac.zw';
+  const legacyOrigin = 'https://meet.zchpc.ac.zw';
+  const join = document.getElementById('hero-room-form') ?? document.getElementById('hero-join-form');
   const dialog = document.getElementById('zmeet-modal');
   const host = document.getElementById('zmeet-modal-form');
   const joinInput = document.getElementById('hero-room-input');
   const pasteButton = document.getElementById('join-paste-btn');
   const pasteStatus = document.getElementById('join-paste-status');
   const hostInput = document.getElementById('modal-room');
-  const joinButton = document.getElementById('join-meeting-btn');
+  const joinButton = document.getElementById('join-meeting-btn') ?? document.getElementById('hero-join-submit');
   const hostButton = document.getElementById('modal-submit-btn');
-  const joinFeedback = document.getElementById('join-feedback');
+  const joinFeedback = document.getElementById('join-feedback') ?? document.getElementById('hero-join-error');
   const hostFeedback = document.getElementById('modal-feedback');
   let opener;
 
@@ -23,7 +24,7 @@
       if (room.startsWith('//')) return null;
       try {
         const url = new URL(room, window.location.origin);
-        if (url.origin !== window.location.origin && url.origin !== productionOrigin) return null;
+        if (url.origin !== window.location.origin && url.origin !== productionOrigin && url.origin !== legacyOrigin) return null;
         if (url.username || url.password) return null;
         if (!/^\/[^/]+\/?$/.test(url.pathname)) return null;
         room = decodeURIComponent(url.pathname.replace(/^\/|\/$/g, ''));
@@ -75,15 +76,27 @@
 
   if (pasteStatus) joinInput.addEventListener('input', () => { pasteStatus.textContent = ''; });
 
-  join.addEventListener('submit', event => {
+  function joinRoom(event, input, feedback, button) {
     event.preventDefault();
-    const room = parseRoom(joinInput.value, true);
+    const room = parseRoom(input.value, true);
     if (!room) {
-      setFeedback(joinInput, joinFeedback, 'Enter a ZMeet room code or a meeting link from meet.zchpc.ac.zw.');
+      setFeedback(input, feedback, 'Enter a VoxMeet room code or a meeting link from meet.hpc.ac.zw.');
       return;
     }
-    navigate(room, joinButton);
-  });
+    navigate(room, button);
+  }
+
+  join.addEventListener('submit', event => joinRoom(event, joinInput, joinFeedback, joinButton));
+  const proofInput = document.getElementById('proof-code-input');
+  const proofButton = document.getElementById('proof-join-btn');
+  const proofFeedback = document.getElementById('proof-join-error');
+  if (proofInput && proofButton && proofFeedback) {
+    proofButton.addEventListener('click', event => joinRoom(event, proofInput, proofFeedback, proofButton));
+    proofInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') joinRoom(event, proofInput, proofFeedback, proofButton);
+    });
+    proofInput.addEventListener('input', () => setFeedback(proofInput, proofFeedback));
+  }
 
   host.addEventListener('submit', event => {
     event.preventDefault();
@@ -111,7 +124,7 @@
       document.getElementById('modal-title').textContent = signingIn ? 'Host sign-in' : 'Start a meeting';
       document.getElementById('modal-subtitle').textContent = signingIn
         ? 'Open your room and choose the host sign-in option when Jitsi prompts you.'
-        : 'Choose a room code or let ZMeet generate one.';
+        : 'Choose a room code or let VoxMeet generate one.';
       dialog.showModal();
       hostInput.focus();
     });
@@ -120,7 +133,7 @@
   document.getElementById('modal-close-btn').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => opener?.focus());
   window.addEventListener('pageshow', () => {
-    for (const button of [joinButton, hostButton]) {
+    for (const button of [joinButton, hostButton, proofButton].filter(Boolean)) {
       button.disabled = false;
       button.removeAttribute('aria-busy');
     }

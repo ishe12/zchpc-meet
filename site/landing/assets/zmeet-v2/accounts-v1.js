@@ -21,12 +21,13 @@
         const response = await fetch('/landing/account-api/' + action, {
             method: 'POST',
             credentials: 'same-origin',
+            referrerPolicy: 'strict-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
         const result = await response.json();
         if (!response.ok) {
-            const error = new Error(result.message ?? 'ZMeet accounts are temporarily unavailable.');
+            const error = new Error(result.message ?? 'VoxMeet accounts are temporarily unavailable.');
             error.status = response.status;
             throw error;
         }
@@ -43,11 +44,11 @@
         mode = next;
         const register = mode === 'register';
         document.getElementById('zmeet-account-title').textContent = register
-            ? 'Create your ZMeet account' : 'Sign in to ZMeet';
+            ? 'Create your VoxMeet account' : 'Sign in to VoxMeet';
         document.getElementById('zmeet-account-description').textContent = register
             ? 'Create an account to start your meeting.' : 'Sign in to start your meeting.';
         document.getElementById('zmeet-account-switch-description').textContent = register
-            ? 'Already have an account?' : 'New to ZMeet?';
+            ? 'Already have an account?' : 'New to VoxMeet?';
         switchMode.textContent = register ? 'Sign in' : 'Create account';
         send.textContent = register ? 'Create account' : 'Sign in';
         password.autocomplete = register ? 'new-password' : 'current-password';
@@ -74,7 +75,7 @@
         }
     }
 
-    // Continue through ZMeet's existing dialog after the account check.
+    // Continue through VoxMeet's existing dialog after the account check.
     document.addEventListener('click', async event => {
         const trigger = event.target.closest?.('[data-open-modal]');
         if (!trigger) return;
@@ -83,7 +84,8 @@
             leaveAccount.hidden = false;
             return;
         }
-        if (trigger.dataset.openModal !== 'start') {
+        const signIn = trigger.dataset.openModal === 'account-signin';
+        if (trigger.dataset.openModal !== 'start' && !signIn) {
             signedInRoom = false;
             leaveAccount.hidden = true;
             return;
@@ -102,10 +104,10 @@
         try {
             const session = await post('session');
             if (session.signedIn) continueToRoom();
-            else openCard();
+            else openCard(signIn ? 'login' : 'register');
         } catch {
-            openCard();
-            message('ZMeet accounts are temporarily unavailable. Try again shortly.', true);
+            openCard(signIn ? 'login' : 'register');
+            message('VoxMeet accounts are temporarily unavailable. Try again shortly.', true);
         } finally {
             checking = false;
             trigger.removeAttribute('aria-busy');
@@ -122,12 +124,12 @@
         message();
         try {
             const result = await post(action, { email: email.value.trim(), password: password.value });
-            if (!result.signedIn) throw new Error('ZMeet could not sign you in.');
+            if (!result.signedIn) throw new Error('VoxMeet could not sign you in.');
             password.value = '';
             if (account.open) continueToRoom();
         } catch (error) {
             if (account.open) {
-                message(error.status ? error.message : 'ZMeet accounts are temporarily unavailable. Try again shortly.', true);
+                message(error.status ? error.message : 'VoxMeet accounts are temporarily unavailable. Try again shortly.', true);
             }
         } finally {
             form.removeAttribute('aria-busy');
@@ -184,7 +186,7 @@
             signedInRoom = false;
             roomDialog.close();
             openCard('login');
-            message('Signed out of ZMeet.');
+            message('Signed out of VoxMeet.');
         } catch {
             const roomFeedback = document.getElementById('modal-feedback');
             roomFeedback.textContent = 'Unable to sign out. Try again shortly.';

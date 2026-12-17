@@ -1,0 +1,26 @@
+[Unit]
+Description=ZMeet account service
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=zmeet-accounts
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /opt/zmeet-accounts/server.py
+WorkingDirectory=/opt/zmeet-accounts
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=600M
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target
